@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "platform": "unknown",
+  "budget": "balanced",
+  "capabilities": {
+    "tools": "unknown",
+    "subagents": "unknown",
+    "models": [],
+    "fast": "unknown"
+  },
+  "roles": {
+    "research": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "plan": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "build": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "debug": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "review": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "verify": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "compare": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    },
+    "handoff_evolve": {
+      "model": "inherit",
+      "effort": "inherit",
+      "fast": false
+    }
+  },
+  "confirmed": false
+}

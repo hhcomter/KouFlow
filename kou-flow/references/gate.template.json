@@ -1,0 +1,8 @@
+{
+  "required_files": ["project.godot", "HANDOFF.md"],
+  "protected_sha256": {},
+  "tests": {
+    "behavior": [],
+    "runtime": []
+  }
+}

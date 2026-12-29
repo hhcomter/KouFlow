@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.kou-flow/
+.env
+.env.*
+dist/
+*.zip

@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "navigate",
+      "command": "/Kou",
+      "aliases": [
+        "Go"
+      ],
+      "natural_examples": [
+        "Kou流",
+        "使用 Kou流",
+        "不知道怎麼辦",
+        "Go",
+        "go go",
+        "繼續（限已啟用且任務明確）"
+      ],
+      "summary": "萬用導航；Go 依上一輪證據採最佳安全推薦，執行一個有界迭代",
+      "reference": "SKILL.md",
+      "modes": {
+        "/Kou": "navigate",
+        "/Kou_Go": "continue"
+      }
+    },
+    {
+      "id": "setup",
+      "command": "/Kou_領域展開",
+      "aliases": [
+        "初始化",
+        "設定"
+      ],
+      "natural_examples": [
+        "設定模型",
+        "配置推理",
+        "換平台"
+      ],
+      "summary": "首次配置模型與預算",
+      "reference": "references/setup.md"
+    },
+    {
+      "id": "understand",
+      "command": "/Kou_理解",
+      "aliases": [
+        "開燈",
+        "lighton"
+      ],
+      "natural_examples": [
+        "先理解",
+        "確認目標",
+        "先想清楚"
+      ],
+      "summary": "鎖定真實需求",
+      "reference": "references/understand-research.md"
+    },
+    {
+      "id": "research",
+      "command": "/Kou_深度搜索",
+      "aliases": [
+        "深度研究",
+        "查證"
+      ],
+      "natural_examples": [
+        "查資料",
+        "深度研究",
+        "找官方資料"
+      ],
+      "summary": "研究查證及可行方案",
+      "reference": "references/understand-research.md"
+    },
+    {
+      "id": "plan",
+      "command": "/Kou_佈局",
+      "aliases": [
+        "布局",
+        "規劃",
+        "策略"
+      ],
+      "natural_examples": [
+        "制定計畫",
+        "先規劃",
+        "怎麼分工"
+      ],
+      "summary": "風險優先、架構與計畫",
+      "reference": "references/build-debug.md"
+    },
+    {
+      "id": "iterate",
+      "command": "/Kou_迭代",
+      "aliases": [
+        "開工",
+        "實作",
+        "優化",
+        "优化"
+      ],
+      "natural_examples": [
+        "開始做",
+        "繼續做",
+        "迭代優化",
+        "深度優化",
+        "效能優化",
+        "改善體驗"
+      ],
+      "summary": "實作與自主改進",
+      "reference": "references/build-debug.md"
+    },
+    {
+      "id": "debug",
+      "command": "/Kou_追查",
+      "aliases": [
+        "偵查",
+        "除錯"
+      ],
+      "natural_examples": [
+        "找根因",
+        "修 bug",
+        "重現問題"
+      ],
+      "summary": "重現與修根因",
+      "reference": "references/build-debug.md"
+    },
+    {
+      "id": "review",
+      "command": "/Kou_審視",
+      "aliases": [
+        "審查",
+        "反思"
+      ],
+      "natural_examples": [
+        "重新審視",
+        "自我反思",
+        "找問題"
+      ],
+      "summary": "獨立檢查與批判",
+      "reference": "references/review-verify-compare.md"
+    },
+    {
+      "id": "verify",
+      "command": "/Kou_驗",
+      "aliases": [
+        "驗收",
+        "測試"
+      ],
+      "natural_examples": [
+        "實機驗收",
+        "跑測試",
+        "真的能用嗎"
+      ],
+      "summary": "真實執行與驗收",
+      "reference": "references/review-verify-compare.md"
+    },
+    {
+      "id": "compare",
+      "command": "/Kou_對決",
+      "aliases": [
+        "比較",
+        "盲測",
+        "PK"
+      ],
+      "natural_examples": [
+        "公平比較",
+        "客觀對比",
+        "同條件測試"
+      ],
+      "summary": "公平方案比較",
+      "reference": "references/review-verify-compare.md"
+    },
+    {
+      "id": "handoff",
+      "command": "/Kou_交接",
+      "aliases": [
+        "接手",
+        "交付"
+      ],
+      "natural_examples": [
+        "讀交接",
+        "接手專案",
+        "打包交付"
+      ],
+      "summary": "跨代理交接與交付",
+      "reference": "references/handoff-evolve.md"
+    },
+    {
+      "id": "evolve",
+      "command": "/Kou_升級",
+      "aliases": [
+        "進化",
+        "沉澱",
+        "吸收經驗",
+        "no-prose"
+      ],
+      "natural_examples": [
+        "提煉經驗",
+        "精簡MD",
+        "把規則變成測試"
+      ],
+      "summary": "方法升級及 no-prose",
+      "reference": "references/handoff-evolve.md"
+    },
+    {
+      "id": "economy",
+      "command": "/Kou_省",
+      "aliases": [
+        "Token",
+        "節流"
+      ],
+      "natural_examples": [
+        "省token",
+        "節省額度",
+        "降本增效",
+        "注意額度"
+      ],
+      "summary": "降低本次任務成本並執行",
+      "reference": "references/cost.md"
+    },
+    {
+      "id": "rush",
+      "command": "/Kou_Rush",
+      "aliases": [
+        "衝",
+        "沖",
+        "冲",
+        "swarm"
+      ],
+      "natural_examples": [
+        "Rush",
+        "衝",
+        "沖",
+        "rush rush",
+        "多角度並行研究",
+        "多代理分工"
+      ],
+      "summary": "按收益分配最少有用代理、多視角並行、低成本可視化與總決策；空白先找方向",
+      "reference": "references/rush.md"
+    }
+  ]
+}
