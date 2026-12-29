@@ -31,6 +31,13 @@ No massive command manual required. Talk naturally in your active work session. 
 - **Evidence over promises:** distinguish what passed, what failed, and what could not be tested. Reuse existing work and deliver reversible, verified changes.
 - **Portable and extensible:** the same Skill can run in compatible agent environments. Game development and iOS porting guidance are loaded only when relevant.
 
+### One-line install (Skills CLI)
+
+```sh
+npx skills add hhcomter/KouFlow --skill kou-flow
+```
+
+Verified that the CLI discovers and installs KouFlow v1.4.1 into a fresh Codex project. For other platforms, select your available agent when prompted. The CLI is maintained by [Vercel Skills](https://skills.sh/docs); it may collect anonymous install telemetry unless disabled.
 ### Try it in 60 seconds
 
 1. Download the [full Beta package](https://github.com/hhcomter/KouFlow/releases), or the skill-only ZIP if your AI supports importing Skills.
@@ -93,6 +100,13 @@ Kou流 是一套開源、中文友善、可攜式 AI 工作流 Skill。把想法
 - **真實驗收：** 不把未測的結果假裝成 PASS，保留可回退的方案與證據。
 - **跨平台：** 同一個 Skill 可用在相容的 AI 平台；遊戲與 iOS 移植專精按需載入，不讓一般任務負擔額外上下文。
 
+### 一行指令安裝（Skills CLI）
+
+```sh
+npx skills add hhcomter/KouFlow --skill kou-flow
+```
+
+已實測可在全新 Codex 專案中找到並安裝 v1.4.1；其他平台由安裝工具引導選擇。也可直接下載 ZIP。Skills CLI 可能收集匿名安裝統計，可依官方文件停用。
 ### 第一次怎麼用？
 
 1. 到 [Releases](https://github.com/hhcomter/KouFlow/releases) 下載完整版。
