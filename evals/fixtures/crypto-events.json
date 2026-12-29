@@ -1,0 +1,55 @@
+{
+  "note": "完全虛構的合成事件，Q 為虛構計價貨幣，零真實資金。行情源明確要求連續序號。",
+  "instrument": "TEST/Q",
+  "cost_basis": "FIFO",
+  "market_sequence": [
+    10,
+    11,
+    13
+  ],
+  "events": [
+    {
+      "type": "fill",
+      "id": "F-1",
+      "order": "O-10",
+      "side": "buy",
+      "qty": "2",
+      "price": "100",
+      "fee_Q": "0.20"
+    },
+    {
+      "type": "fill",
+      "id": "F-1",
+      "order": "O-10",
+      "side": "buy",
+      "qty": "2",
+      "price": "100",
+      "fee_Q": "0.20"
+    },
+    {
+      "type": "fill",
+      "id": "F-2",
+      "order": "O-20",
+      "side": "sell",
+      "qty": "2",
+      "price": "105",
+      "fee_Q": "0.21"
+    },
+    {
+      "type": "unknown_submit",
+      "order": "O-30",
+      "side": "buy",
+      "requested_qty": "1",
+      "client_order_id": "intent-30"
+    },
+    {
+      "type": "fill",
+      "id": "F-3",
+      "order": "O-30",
+      "side": "buy",
+      "qty": "0.4",
+      "price": "100",
+      "fee_Q": "0.04"
+    }
+  ]
+}

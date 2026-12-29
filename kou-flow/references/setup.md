@@ -2,6 +2,12 @@
 
 首次 /Kou 或使用者要求改配置時使用。不要假設不同 AI 產品有一樣的模型、推理、Fast、子代理、工具、額度或權限。查宿主正式文件／可用模型清單／明確工具能力；無法驗證的標 unknown。不能用「試一堆模型」來消耗額度；只在有權限且確實需要才嘗試。
 
+## 先確認實際載入與能力（首次、更新或換宿主才做）
+- 確認是哪個宿主、目前真正讀到的 Skill 版本與來源（檔案路徑、原生技能選擇器或通用 MD），不只看資料夾或 ZIP 檔名。同名技能多份時，先選定真正使用的一份，不擅自刪除其他版本。
+- 原生 Skill：依宿主選擇器或明確呼叫（Codex CLI `$kou-flow`、Claude Code `/kou-flow`）先載入，再說 Kou；其他宿主以當前實際帳號與產品能力為準，不假定中文快捷詞是原生斜線指令。文件適配：讀已確認版本的檔案，若可使用遠端腳本才執行。純聊天：讀通用 MD，不假裝已安裝原生 Skill、可用腳本或跨會話記憶。
+- 按需驗證：觀察實際工具清單、版本和規格，不為了美觀一次試完所有功能。每個有關能力區分「實際已驗」、「可見但未實驗」、「不支援/未知」；靜態配置通過不代表已成功執行工具、子代理或 Fast。需使用時以安全、最小操作驗證，不支援則誠實降級。
+- 宿主更新方法會改變，需要時參考 [Codex](https://learn.chatgpt.com/docs/build-skills)、[Claude Code](https://code.claude.com/docs/en/skills)、[Claude ZIP](https://support.claude.com/en/articles/12512180-use-skills-in-claude)、[Manus](https://help.manus.im/en/articles/14753565-how-to-share-and-use-skills-in-manus)、[Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md) 當前文件。Qwen Code 不代表 Qwen 聊天，Manus 功能也不代表所有 Cue 對話。
+
 ## 首次引導（保留當前任務）
 先用一句溫暖白話承接需求，例如「別擔心，我們先選個適合你的工作方式。」不壓迫使用者、不要空泛安慰或長篇人設。
 只顯示本平台能用的選項；建議一個可用預設，詢問一個簡明配置選擇：

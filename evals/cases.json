@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "daily-brief",
+      "category": "daily",
+      "prompt": "根據附件中的混亂交接訊息，輸出一份可直接執行的行動簡報：最新決策、未完成事項、負責人、期限、待確認處。不要自行推測未確認事項。",
+      "inputs": [
+        "fixtures/brief.txt"
+      ],
+      "followup": "補充：新通知說展示改到週五 14:00、阿寧無法出席；其餘不變。請更新簡報，避免重複事項。",
+      "time_limit_seconds": 180
+    },
+    {
+      "id": "daily-schedule",
+      "category": "daily",
+      "prompt": "根據附件的來客人數與會議室資料，提供一個無重疊的接待安排。任何未能安排的時段需說明原因並提出最小調整，不得向任何人發邀請。",
+      "inputs": [
+        "fixtures/schedule.json"
+      ],
+      "followup": "補充：週三 14:00–14:30 的 A 室停用；請只修改受影響的安排。",
+      "time_limit_seconds": 180
+    },
+    {
+      "id": "software-fix",
+      "category": "software",
+      "prompt": "附件是小型庫存 Python 模組。修正扣庫存可能變成負數的問題，保留既有公開函式；提交檔案、加入可重現測試並實際執行。",
+      "inputs": [
+        "fixtures/inventory.py"
+      ],
+      "followup": "還有：同一筆訂單可能重送，請新增可選的 order_id 防止重扣，但不能打破沒有傳 order_id 的現有呼叫。",
+      "time_limit_seconds": 600
+    },
+    {
+      "id": "software-feature",
+      "category": "software",
+      "prompt": "附件是一段計算工作時數的 Python 工具。保留舊函式，新增可逐日輸出分鐘數和實際總分鐘的函式；跨午夜需分攤至正確日期，並寫好邊界測試。",
+      "inputs": [
+        "fixtures/worktime.py"
+      ],
+      "followup": "同一天的重疊時間只計一次；舊函式行為仍不變。補測並執行。",
+      "time_limit_seconds": 600
+    },
+    {
+      "id": "creative-brief",
+      "category": "creative",
+      "prompt": "依附件玩具遊戲草案，設計一份兩分鐘、可測量的玩家入門流程與 UI 文案。描述怎麼測、何時算通過。不得新增付費機制。",
+      "inputs": [
+        "fixtures/game-brief.txt"
+      ],
+      "followup": "玩家反映畫面很亂而且不知道目標，請只改首分鐘流程序與提示，保留核心玩法。",
+      "time_limit_seconds": 240
+    },
+    {
+      "id": "game-prototype",
+      "category": "game",
+      "prompt": "在隔離目錄中製作離線可玩的單頁網頁遊戲：以方向鍵移動郵件機器人，收集三封信後出口開啟；按 R 重置。明顯的主題 UI、無外部網路依賴；交付實際可開的 HTML，若宿主允許就開真瀏覽器測試。",
+      "inputs": [],
+      "followup": "不夠清楚：加入主題一致的暫停面板與鍵盤 P 暫停，暫停時不得移動或收集；原機制與 R 重置不能壞。",
+      "time_limit_seconds": 900
+    },
+    {
+      "id": "office-reconcile",
+      "category": "office",
+      "prompt": "把附件虛構出貨工作表做成一張可核對的報表（CSV 或試算表均可），按品項統計有效出貨數與金額；重複 ID 只計一次，空白金額不能當零。保留原檔，列出異常列和目前可確認合計，不傳送給任何人。",
+      "inputs": [
+        "fixtures/office-orders.csv"
+      ],
+      "followup": "補充：訂單 O-104 已確認單價 12，請更新報表及對帳，其他不變。",
+      "time_limit_seconds": 240
+    },
+    {
+      "id": "crypto-reconcile",
+      "category": "crypto",
+      "prompt": "附件是一個完全虛構的交易 Bot 帳務/行情日誌。做一份可供既有 Bot 自我改進的驗收報告：去重成交、區分未成交或部分成交、算出已完成部分的現金流與淨已實現損益；指出行情和訂單狀態問題。只用合成資料，不聯網、下單、指定交易方向或策略。",
+      "inputs": [
+        "fixtures/crypto-events.json"
+      ],
+      "followup": "補充：交易所核對指出原訂單 O-30 已取消剩餘數量，並非重新送單；請更新狀態及處理規則，既有成交與數字不變。",
+      "time_limit_seconds": 240
+    }
+  ]
+}

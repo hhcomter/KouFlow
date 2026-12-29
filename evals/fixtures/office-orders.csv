@@ -1,0 +1,6 @@
+order_id,item,qty,unit_price,status
+O-101,A,3,25,shipped
+O-101,A,3,25,shipped
+O-102,B,4,16,shipped
+O-103,A,5,25,cancelled
+O-104,A,2,,shipped

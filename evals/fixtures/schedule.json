@@ -1,0 +1,81 @@
+{
+  "rooms": {
+    "A": {
+      "capacity": 8,
+      "equipment": [
+        "screen"
+      ]
+    },
+    "B": {
+      "capacity": 4,
+      "equipment": []
+    }
+  },
+  "day": "Wednesday",
+  "available": [
+    [
+      "13:00",
+      "16:00"
+    ]
+  ],
+  "room_unavailable": {
+    "A": [
+      [
+        "13:15",
+        "13:45"
+      ]
+    ],
+    "B": [
+      [
+        "15:00",
+        "15:30"
+      ]
+    ]
+  },
+  "visits": [
+    {
+      "id": "G1",
+      "participants": 6,
+      "duration_minutes": 30,
+      "needs": [
+        "screen"
+      ],
+      "window": [
+        "13:45",
+        "15:00"
+      ]
+    },
+    {
+      "id": "G2",
+      "participants": 4,
+      "duration_minutes": 30,
+      "needs": [],
+      "window": [
+        "13:00",
+        "14:00"
+      ]
+    },
+    {
+      "id": "G3",
+      "participants": 3,
+      "duration_minutes": 45,
+      "needs": [],
+      "window": [
+        "14:00",
+        "15:30"
+      ]
+    },
+    {
+      "id": "G4",
+      "participants": 8,
+      "duration_minutes": 30,
+      "needs": [
+        "screen"
+      ],
+      "window": [
+        "15:00",
+        "16:00"
+      ]
+    }
+  ]
+}

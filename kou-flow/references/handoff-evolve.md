@@ -11,4 +11,7 @@
 
 ## 維護 KouFlow 自身（安全更新）
 
-平常整理 MD 僅整理使用者專案；不得把運行中的 Skill 當工作文件或刪減它的模組。若使用者明確要求「更新 KouFlow」或修它本身，才走這條維護路徑：查可信最新版本及相符 SHA-256（若發布提供）；備份原 Skill／設定；在獨立候選工作樹改動，先證明舊問題再修。跑 `guard_selftest.py`、`kou_selftest.py`、`selftest.py`、`ios_selftest.py`，驗證路由、參考和回退；生成新通用單檔必須由 `skill_guard.py generate-universal <新檔>` 完整收錄所有 Markdown 模組，另跑 `check-universal`，不能只看檔名或手工拼接。可信版本的 manifest 與 ZIP 校驗成功、驗收通過後，依授權才發布／重新安裝；設定在 Skill 外，舊工作進度不重啟。不能使用工具的宿主只做語意適配，不偽造校驗。版本更新可進化，絕不在日常任務裡自我變更。
+平常整理 MD 僅整理使用者專案；不得把運行中的 Skill 當工作文件或刪減它的模組。若使用者明確要求「更新 KouFlow」或修它本身，才走這條維護路徑：查可信最新版本及相符 SHA-256（若發布提供）；備份原 Skill／設定；在獨立候選工作樹改動，先證明舊問題再修。跑 `guard_selftest.py`、`kou_selftest.py`、`selftest.py`、`ios_selftest.py`、`session_selftest.py` 及新增測試，驗證路由、參考和回退；生成新通用單檔必須由 `skill_guard.py generate-universal <新檔>` 完整收錄所有 Markdown 模組，另跑 `check-universal`，不能只看檔名或手工拼接。可信版本的 manifest 與 ZIP 校驗成功、驗收通過後，依授權才發布／重新安裝；設定在 Skill 外，舊工作進度不重啟。不能使用工具的宿主只做語意適配，不偽造校驗。版本更新可進化，絕不在日常任務裡自我變更。
+
+### 讓舊對話接續新版
+已授權更新並停止宿主同時寫入時，可從獨立候選版執行 `python <candidate>/kou-flow/scripts/safe_update.py install --target <installed-kou-flow> --zip <skill-only-ZIP> --sha256 <可信摘要> --version 1.4.3 --transaction <外部新交易目錄>`；交易目錄與目標同磁碟、在技能搜尋目錄之外，保留備份。先讀該版 --help；中斷依 `recover --target ... --transaction ...` 恢復，不另抓未知來源。沒有腳本或檔案權限，用宿主正式更新/匯入流程並保留舊版。安裝成功不等於當前模型已載入新版：使用宿主支援的重新載入/明確呼叫，確認真正讀取版本和來源。若舊對話不能重載，先完整保留當前交接與配置，新對話明確載入後接手，不重做已完成的項目。手動讀新版文件不能冒充原生重載；不支援或未驗證需明示。接續時用最小實際操作驗證，並檢查舊推薦是否仍適用。不順手自動更新別的宿主、帳號或專案。

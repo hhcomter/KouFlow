@@ -1,0 +1,26 @@
+name: KouFlow verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify shipped skill and all deterministic tests
+        run: |
+          python kou-flow/scripts/skill_guard.py verify
+          python scripts/run_selftests.py
+      - name: Build and validate release artifacts
+        run: python scripts/build_release.py --out "${{ runner.temp }}/kouflow-release"

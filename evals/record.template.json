@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "case_id": "daily-brief",
+      "trial": 1,
+      "arm": "baseline",
+      "settings": {
+        "model": null,
+        "reasoning": null,
+        "fast": null,
+        "platform": null,
+        "toolset": null,
+        "initial_hash": null,
+        "followup_hash": null,
+        "time_limit_seconds": 180
+      },
+      "quality": {
+        "status": "blocked",
+        "blind": false,
+        "required_pass": false,
+        "score": null,
+        "evidence": null
+      },
+      "metrics": {
+        "wall_seconds": null,
+        "human_interventions": null,
+        "rework_rounds": null,
+        "usage_complete": false,
+        "calls": []
+      }
+    },
+    {
+      "case_id": "daily-brief",
+      "trial": 1,
+      "arm": "kou",
+      "settings": {
+        "model": null,
+        "reasoning": null,
+        "fast": null,
+        "platform": null,
+        "toolset": null,
+        "initial_hash": null,
+        "followup_hash": null,
+        "time_limit_seconds": 180
+      },
+      "quality": {
+        "status": "blocked",
+        "blind": false,
+        "required_pass": false,
+        "score": null,
+        "evidence": null
+      },
+      "metrics": {
+        "wall_seconds": null,
+        "human_interventions": null,
+        "rework_rounds": null,
+        "usage_complete": false,
+        "calls": []
+      }
+    }
+  ]
+}

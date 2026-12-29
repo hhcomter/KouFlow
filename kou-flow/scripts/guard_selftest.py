@@ -1,6 +1,9 @@
 """Regression tests for immutable installed skills and complete single-file releases."""
 import importlib.util
 import tempfile
+import subprocess
+import os
+import json
 import unittest
 from pathlib import Path
 
@@ -15,7 +18,7 @@ class GuardTests(unittest.TestCase):
         self.base = Path(self.tmp.name)
         self.root = self.base / "installed" / "kou-flow"
         (self.root / "references").mkdir(parents=True)
-        (self.root / "SKILL.md").write_text("skill body v1.4.2", encoding="utf-8")
+        (self.root / "SKILL.md").write_text("# skill body v1.4.2", encoding="utf-8")
         (self.root / "references" / "release-gate.md").write_text("release rules", encoding="utf-8")
     def tearDown(self):
         self.tmp.cleanup()
@@ -30,7 +33,7 @@ class GuardTests(unittest.TestCase):
     def test_allows_sibling(self):
         self.assertFalse(guard.overlaps(self.root.parent / "kou-flow-dev", self.root))
     def test_rejects_missing_module(self):
-        self.assertEqual(guard.missing_modules(self.root, "skill body v1.4.2"), ["references/release-gate.md"])
+        self.assertEqual(guard.missing_modules(self.root, "# skill body v1.4.2"), ["references/release-gate.md"])
     def test_complete_universal(self):
         self.assertEqual(guard.missing_modules(self.root, guard.make_universal(self.root)), [])
     def test_detects_changed_core(self):
@@ -60,6 +63,53 @@ class GuardTests(unittest.TestCase):
         self.assertTrue(guard.overlaps(self.root / "references" / ".." / "SKILL.md", self.root))
     def test_valid_manifest(self):
         self.assertEqual(guard.integrity_errors(self.root, guard.snapshot(self.root)), [])
+
+    def test_manifest_rejects_invalid_shape(self):
+        (self.root / guard.MANIFEST).write_text("[]", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            guard.read_manifest(self.root)
+    def test_manifest_rejects_duplicate_keys(self):
+        (self.root / guard.MANIFEST).write_text('{"SKILL.md":"a","SKILL.md":"b"}', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            guard.read_manifest(self.root)
+    def test_manifest_rejects_path_traversal(self):
+        (self.root / guard.MANIFEST).write_text(json.dumps({"../outside.txt":"0"*64}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            guard.read_manifest(self.root)
+    def test_blocks_hard_link(self):
+        target=self.root/"SKILL.md"
+        linked=self.base/"linked.md"
+        try:
+            os.link(target,linked)
+        except OSError:
+            self.skipTest("Hard links unavailable")
+        self.assertTrue(guard.overlaps(linked,self.root))
+        with self.assertRaises(ValueError):
+            guard.snapshot(self.root)
+    def test_rejects_symbolic_link(self):
+        target=self.base/"other.txt"
+        target.write_text("external",encoding="utf-8")
+        try:
+            (self.root/"link.txt").symlink_to(target)
+        except OSError:
+            if os.name != "nt":
+                self.skipTest("Symbolic links unavailable")
+            directory=self.base/"junction-target"
+            directory.mkdir()
+            result=subprocess.run(["cmd","/c","mklink","/J",str(self.root/"junction"),str(directory)],capture_output=True)
+            if result.returncode:
+                self.skipTest("Symbolic links and junctions unavailable")
+        with self.assertRaises(ValueError):
+            guard.snapshot(self.root)
+    def test_universal_includes_aliases(self):
+        command_path=self.root/"references/commands.json"
+        command_path.write_text(json.dumps({"routes":[{"id":"navigate","command":"/Kou",
+                "aliases":["Go","lighton"],"reference":"SKILL.md"}]}),encoding="utf-8")
+        generated=guard.make_universal(self.root)
+        self.assertIn("/Kou_Go",generated)
+        self.assertIn("/Kou_lighton",generated)
+        self.assertIn("references/commands.json",guard.missing_modules(self.root,generated.replace("/Kou_lighton","missing")))
+
 
 if __name__ == "__main__":
     unittest.main()

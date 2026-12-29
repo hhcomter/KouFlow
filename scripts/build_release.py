@@ -26,7 +26,7 @@ def main():
     if a.prepare_manifest:
         if not a.candidate:
             parser.error("Manifest refresh requires explicit --candidate; never refresh during ordinary use.")
-        (SKILL / guard.MANIFEST).write_text(json.dumps(guard.snapshot(SKILL), indent=2, sort_keys=True)+"\n",encoding="utf-8",newline="\n")
+        (SKILL / guard.MANIFEST).write_bytes((json.dumps(guard.snapshot(SKILL), indent=2, sort_keys=True)+"\n").encode("utf-8"))
         print("Candidate manifest prepared; review and commit before building."); return
     if not a.out: parser.error("--out required")
     if subprocess.check_output(["git","status","--porcelain"],cwd=REPO,text=True).strip():
@@ -39,12 +39,11 @@ def main():
     expected=json.loads((SKILL / guard.MANIFEST).read_text(encoding="utf-8"))
     if guard.integrity_errors(SKILL, expected):
         raise SystemExit("Skill integrity failed; do not silently refresh manifest.")
-    for test in ("guard_selftest.py","kou_selftest.py","selftest.py","ios_selftest.py"):
-        subprocess.run([sys.executable,str(SKILL/"scripts"/test)],check=True)
+    subprocess.run([sys.executable,str(REPO/"scripts"/"run_selftests.py")],check=True)
     version=re.search(r"v(\d+\.\d+\.\d+)",(SKILL/"SKILL.md").read_text(encoding="utf-8")).group(1)
     out.mkdir(parents=True)
     universal=out/f"KouFlow-v{version}-beta-universal.md"
-    universal.write_text(guard.make_universal(SKILL),encoding="utf-8",newline="\n")
+    universal.write_bytes(guard.make_universal(SKILL).encode("utf-8"))
     if guard.missing_modules(SKILL,universal.read_text(encoding="utf-8")):
         raise SystemExit("Universal missing a reference")
     tracked=subprocess.check_output(["git","ls-files","-z"],cwd=REPO).decode("utf-8").split("\0")
@@ -65,7 +64,7 @@ def main():
     checks=[]
     for p in sorted(out.iterdir()):
         checks.append(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name)
-    (out/"SHA256SUMS.txt").write_text("\n".join(checks)+"\n",encoding="utf-8",newline="\n")
+    (out/"SHA256SUMS.txt").write_bytes(("\n".join(checks)+"\n").encode("utf-8"))
     print("Release generated; universal module check and ZIP integrity PASS.")
 
 if __name__=="__main__":

@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">KouFlow · Kou流</h1>
 <p align="center"><strong>Think in goals. Work in flows. Ship with evidence.</strong></p>
-<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/tool%20tests-92%20passing-249c81" alt="92 tool tests passing"></p>
+<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/tool%20tests-153%20passing-249c81" alt="92 tool tests passing"></p>
 <p align="center"><a href="https://github.com/hhcomter/KouFlow/releases">Download Beta</a> · <a href="LICENSE">MIT License</a> · <a href="#繁體中文">繁體中文 ↓</a></p>
 
 ## English
@@ -29,7 +29,7 @@ No massive command manual required. Talk naturally in your active work session. 
 - **Cost-aware collaboration:** choose the smallest effective model, context, tool or team; spend more only where it helps. Rush shows real agent roles and progress, not invented activity.
 - **Learn from mistakes:** use `/Kou_犯錯` (an alias of Upgrade) to turn recurring mistakes into reproducible regression checks, tests or executable safeguards instead of piling up Markdown.
 - **Evidence over promises:** distinguish what passed, what failed, and what could not be tested. Reuse existing work and deliver reversible, verified changes.
-- **Portable and extensible:** the same Skill can run in compatible agent environments. Game development and iOS porting guidance are loaded only when relevant.
+- **Portable and extensible:** the same Skill can run in compatible agent environments. Game development, iOS porting, office/product planning, and strategy-neutral crypto tooling guidance are loaded only when relevant.
 
 ### One-line install (Skills CLI)
 
@@ -59,20 +59,23 @@ Example:
 | Other Agent Skills hosts | Import the skill folder or skill-only ZIP using the host's skill manager. |
 | Chat-only AI | Provide the universal Markdown file and ask the AI to use it for the task. |
 
-The commands are semantic aliases interpreted by the loaded Skill, not guaranteed native slash commands on every platform. Existing sessions can explicitly reload the updated Skill without discarding project progress.
+The commands are semantic aliases interpreted by the loaded Skill, not guaranteed native slash commands on every platform. After an update, explicitly re-read the installed version and file path; if the host cannot refresh an existing conversation, hand off the current work into a fresh conversation. A successful ZIP import does not prove live activation.
+
+### Reliability and evaluation
+- Before upgrading, validate the published archive checksum, stage it separately, and preserve the previous version and project configuration. Native skill managers may use their own import path; verify the version actually loaded.
+- The [verification workflow](.github/workflows/verify.yml) checks deterministic suites and package construction on a Windows/Linux/macOS matrix. A failed check blocks a verified release; workflow status is not a live AI capability test.
+- [Reproducible benchmark cases](evals/) compare real outputs on matched models and task budgets. Quality comes first; report unknown token usage as unknown. Crypto guidance improves research, accounting and execution reliability without selecting a trading strategy or extending authorization; no claim of profitability.
 
 ### Quality and scope
 
 **Safe by default, evolvable by design.** Daily commands never rewrite the installed skill. Skill changes use an isolated candidate, integrity checks, a versioned release and a rollback copy. Universal builds include all Markdown modules; guard checks are not OS sandboxing.
 
-The v1.4.2 Beta has **92 deterministic tool and fixture tests** (44 routing/configuration, 13 release verification, 21 IPA tooling, 14 skill protection). These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
+The baseline v1.4.2 Beta passed **92 deterministic tool and fixture tests**. v1.4.3 passed **153 deterministic tool and fixture tests across seven suites on the development Windows environment**. A small [paired exploratory smoke check](evals/smoke-v1.4.3.md) also passed the initial office and mock crypto task in both arms; no measured savings are claimed. Run all suites below. These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
 
 Run the tests locally with Python 3.9+:
 
 ```sh
-python kou-flow/scripts/kou_selftest.py
-python kou-flow/scripts/selftest.py
-python kou-flow/scripts/ios_selftest.py
+python scripts/run_selftests.py
 ```
 
 ---
@@ -100,7 +103,7 @@ Kou流 是一套開源、中文友善、可攜式 AI 工作流 Skill。把想法
 - **降本增效：** 少讀不相關資料、少派重複工、簡單問題用簡單方法；重要問題才動用更強模型或多人。
 - **錯過一次，就想辦法不要再犯：** `/Kou_犯錯` 把錯誤轉化成回歸測試、程式防護或確認關卡，而不是堆積一疊無人閱讀的 MD。
 - **真實驗收：** 不把未測的結果假裝成 PASS，保留可回退的方案與證據。
-- **跨平台：** 同一個 Skill 可用在相容的 AI 平台；遊戲與 iOS 移植專精按需載入，不讓一般任務負擔額外上下文。
+- **跨平台：** 同一個 Skill 可用在相容的 AI 平台；遊戲、iOS 移植、辦公與產品企劃、策略中立的虛擬貨幣 Bot 專精按需載入，不讓一般任務負擔額外上下文。
 
 ### 一行指令安裝（Skills CLI）
 
@@ -136,13 +139,18 @@ npx skills add hhcomter/KouFlow --skill kou-flow
 | /Kou_省 | 在品質不打折的前提下找節流方案 |
 | /Kou_Rush | 高效多代理分工、研究、整合 |
 
+### 可靠性與實戰
+- 更新先檢查發行包雜湊，在獨立暫存區驗證，保留舊版與專案設定；原生技能管理器如需手動匯入，仍要確認 AI 真正載入的版本及路徑。
+- [跨平台驗收流程](.github/workflows/verify.yml) 在 Windows、Linux、macOS 執行自動測試與打包；與 AI 實際行為驗收分開。
+- [公平實戰題](evals/) 用相同模型、需求與預算比較成果；品質達標才比較成本，未取得 Token 遙測就標未知。虛擬貨幣專精強化資料、對帳、回測及執行可靠性，不替使用者選擇交易策略、不擴張授權、不保證獲利。
+
 ### 跨平台與驗收
 
 Codex 使用 Skill 資料夾及 `$kou-flow`；Claude Code 使用 `.claude/skills/kou-flow` 及 `/kou-flow`。其他相容平台可匯入相同 Skill，不支援的 AI 則提供通用 MD。中文指令是技能語意別名，並非每個平台原生 slash 命令。
 
 **穩定版保護、獨立進化。** 日常操作不改壞已安裝 Skill；要更新時以候選副本、完整性檢查、版本發行及回退驗收保護正本。通用單檔由程式完整生成；保護腳本是防錯機制，不是作業系統強制權限。
 
-v1.4.2 Beta：44 項路由／配置、13 項驗收 fixture、21 項 IPA 工具 fixture，合計 **92 項通過（新增 14 項 Skill 保護）**。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
+v1.4.2 Beta 基準為 92 項自動測試通過；v1.4.3 已在開發 Windows 環境通過 **153 項自動測試（7 套）**，而且[小型探索性行為實測](evals/smoke-v1.4.3.md)兩組均答對辦公及合成交易初始題，尚無可比 Token 數據。完整自測入口為 `python scripts/run_selftests.py`。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
 
 ---
 
