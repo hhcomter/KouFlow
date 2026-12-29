@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">KouFlow · Kou流</h1>
 <p align="center"><strong>Think in goals. Work in flows. Ship with evidence.</strong></p>
-<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/tool%20tests-78%20passing-249c81" alt="78 tool tests passing"></p>
+<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/tool%20tests-92%20passing-249c81" alt="92 tool tests passing"></p>
 <p align="center"><a href="https://github.com/hhcomter/KouFlow/releases">Download Beta</a> · <a href="LICENSE">MIT License</a> · <a href="#繁體中文">繁體中文 ↓</a></p>
 
 ## English
@@ -63,7 +63,9 @@ The commands are semantic aliases interpreted by the loaded Skill, not guarantee
 
 ### Quality and scope
 
-The v1.4.1 Beta has **78 deterministic tool and fixture tests** (44 routing/configuration, 13 release verification, 21 IPA tooling). These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
+**Safe by default, evolvable by design.** Daily commands never rewrite the installed skill. Skill changes use an isolated candidate, integrity checks, a versioned release and a rollback copy. Universal builds include all Markdown modules; guard checks are not OS sandboxing.
+
+The v1.4.2 Beta has **92 deterministic tool and fixture tests** (44 routing/configuration, 13 release verification, 21 IPA tooling, 14 skill protection). These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
 
 Run the tests locally with Python 3.9+:
 
@@ -138,7 +140,9 @@ npx skills add hhcomter/KouFlow --skill kou-flow
 
 Codex 使用 Skill 資料夾及 `$kou-flow`；Claude Code 使用 `.claude/skills/kou-flow` 及 `/kou-flow`。其他相容平台可匯入相同 Skill，不支援的 AI 則提供通用 MD。中文指令是技能語意別名，並非每個平台原生 slash 命令。
 
-v1.4.1 Beta：44 項路由／配置、13 項驗收 fixture、21 項 IPA 工具 fixture，合計 **78 項通過**。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
+**穩定版保護、獨立進化。** 日常操作不改壞已安裝 Skill；要更新時以候選副本、完整性檢查、版本發行及回退驗收保護正本。通用單檔由程式完整生成；保護腳本是防錯機制，不是作業系統強制權限。
+
+v1.4.2 Beta：44 項路由／配置、13 項驗收 fixture、21 項 IPA 工具 fixture，合計 **92 項通過（新增 14 項 Skill 保護）**。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
 
 ---
 
