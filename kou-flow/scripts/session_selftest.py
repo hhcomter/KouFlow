@@ -54,6 +54,17 @@ class SessionTests(unittest.TestCase):
     def test_unfinished_does_not_need_new_route(self):
         self.assertEqual(check_go(dict(ready(), status="in_progress", route=""), live())["action"], "resume")
 
+    def test_timed_task_has_work_time(self):
+        self.assertEqual(check_go(dict(ready(), deadline=900, reserve_seconds=60),dict(live(), now=800))["action"],"advance")
+    def test_reserve_for_verification(self):
+        outcome=check_go(dict(ready(), deadline=900, reserve_seconds=60),dict(live(), now=840))
+        self.assertEqual((outcome["action"],outcome["reason"]),("refresh","deadline_reserve"))
+    def test_cutoff_even_when_in_progress(self):
+        outcome=check_go(dict(ready(), status="in_progress", deadline=900, reserve_seconds=0),dict(live(), now=900))
+        self.assertEqual((outcome["action"],outcome["reason"]),("refresh","deadline_expired"))
+    def test_unverified_clock_budget(self):
+        for st,cur in ((dict(ready(),deadline=900),live()),(dict(ready(),deadline=900,reserve_seconds=-1),dict(live(),now=800)),(dict(ready(),deadline=float("nan")),dict(live(),now=800)),(ready(),dict(live(),now=800))):
+            self.assertEqual(check_go(st,cur)["reason"],"invalid_time_budget")
     def test_no_implicit_permission(self):
         self.assertFalse(check_go(ready(), live())["authorizes_actions"])
 

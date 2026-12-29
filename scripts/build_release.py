@@ -55,11 +55,14 @@ def main():
                 if i==0 or rel.startswith("kou-flow/"):
                     archive.write(REPO/rel,rel)
         with tempfile.TemporaryDirectory() as tmp:
+            # Only our own trusted temporary root is canonicalized. Do not
+            # weaken the guard for arbitrary user-supplied symlink paths.
+            tmp = Path(tmp).resolve(strict=True)
             with zipfile.ZipFile(out/name) as archive:
                 invalid=archive.testzip()
                 if invalid: raise SystemExit("Bad ZIP: "+invalid)
                 archive.extractall(tmp)
-            if guard.integrity_errors(Path(tmp)/"kou-flow",expected):
+            if guard.integrity_errors(tmp/"kou-flow",expected):
                 raise SystemExit("ZIP content differs from verified Skill")
     checks=[]
     for p in sorted(out.iterdir()):

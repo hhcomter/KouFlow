@@ -15,7 +15,7 @@ spec.loader.exec_module(guard)
 class GuardTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.base = Path(self.tmp.name)
+        self.base = Path(self.tmp.name).resolve(strict=True)  # OS-owned temp aliases (e.g. macOS /var)
         self.root = self.base / "installed" / "kou-flow"
         (self.root / "references").mkdir(parents=True)
         (self.root / "SKILL.md").write_text("# skill body v1.4.2", encoding="utf-8")
@@ -101,6 +101,15 @@ class GuardTests(unittest.TestCase):
                 self.skipTest("Symbolic links and junctions unavailable")
         with self.assertRaises(ValueError):
             guard.snapshot(self.root)
+    def test_universal_includes_modifiers(self):
+        command_path=self.root/"references/commands.json"
+        command_path.write_text(json.dumps({"routes":[{"id":"navigate","command":"/Kou","aliases":["Go"],"reference":"SKILL.md"}],
+            "modifiers":[{"id":"more","command":"/Kou_More","aliases":["More","加強"],"reference":"references/cost.md"}]}),encoding="utf-8")
+        generated=guard.make_universal(self.root)
+        self.assertIn("/Kou_More",generated)
+        self.assertIn("加強", generated)
+        self.assertEqual(guard.missing_modules(self.root,generated),[])
+        self.assertIn("references/commands.json",guard.missing_modules(self.root,generated.replace("/Kou_More","MISSING")))
     def test_universal_includes_aliases(self):
         command_path=self.root/"references/commands.json"
         command_path.write_text(json.dumps({"routes":[{"id":"navigate","command":"/Kou",
@@ -110,6 +119,26 @@ class GuardTests(unittest.TestCase):
         self.assertIn("/Kou_lighton",generated)
         self.assertIn("references/commands.json",guard.missing_modules(self.root,generated.replace("/Kou_lighton","missing")))
 
+
+    def test_temp_alias_canonicalized_without_weakening_guard(self):
+        physical=self.base/"physical-temp"
+        physical.mkdir()
+        alias=self.base/"os-temp-alias"
+        try:
+            alias.symlink_to(physical,target_is_directory=True)
+        except OSError:
+            if os.name!="nt":
+                self.skipTest("Directory symlinks unavailable")
+            result=subprocess.run(["cmd","/c","mklink","/J",str(alias),str(physical)],capture_output=True)
+            if result.returncode:
+                self.skipTest("Directory symlinks and junctions unavailable")
+        with tempfile.TemporaryDirectory(dir=str(alias)) as created:
+            fixture=Path(created)
+            (fixture/"SKILL.md").write_text("# Test v1.0.0",encoding="utf-8")
+            with self.assertRaises(ValueError):
+                guard.snapshot(fixture)
+            canonical=fixture.resolve(strict=True)
+            self.assertIn("SKILL.md",guard.snapshot(canonical))
 
 if __name__ == "__main__":
     unittest.main()

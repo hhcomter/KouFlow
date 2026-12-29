@@ -25,6 +25,21 @@ def known(value):
     return isinstance(value, str) and bool(value.strip()) and value.strip().lower() not in {"unknown", "unverified", "inherit"}
 
 
+def resource_known(value):
+    """All explicitly recorded resource values, including nested extras, must be known."""
+    if isinstance(value, str):
+        return known(value)
+    if isinstance(value, (bool, int)):
+        return True
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, list):
+        return all(resource_known(item) for item in value)
+    if isinstance(value, dict):
+        return all(known(key) and resource_known(item) for key, item in value.items())
+    return False
+
+
 def settings_known(settings):
     if not isinstance(settings, dict):
         return False
@@ -39,13 +54,16 @@ def settings_known(settings):
     for name in ("initial_hash", "followup_hash"):
         if not isinstance(settings.get(name), str) or not re.fullmatch(r"[0-9a-f]{64}", settings[name]):
             return False
-    return number(settings.get("time_limit_seconds")) and settings["time_limit_seconds"] > 0
+    return (number(settings.get("time_limit_seconds")) and settings["time_limit_seconds"] > 0
+            and all(known(name) and resource_known(value)
+                    for name, value in settings.items() if name not in SETTINGS))
 
 
 def normalized_settings(settings):
     normalized = dict(settings)
     normalized["toolset"] = sorted(normalized["toolset"])
-    return normalized
+    # JSON comparison retains boolean versus numeric types (Python dict equality does not).
+    return json.dumps(normalized, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def run_metrics(run):
@@ -98,7 +116,24 @@ def saving(a, b):
     return None if a is None or b is None or a == 0 else round((a-b)*100/a, 4)
 
 
-def summarize(data, rubrics):
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def frozen_budgets(cases):
+    if cases.get("schema_version") != 1 or not isinstance(cases.get("cases"), list):
+        raise ValueError("invalid frozen case schema")
+    budgets = {}
+    for case in cases["cases"]:
+        case_id, limit = case.get("id"), case.get("time_limit_seconds")
+        if not known(case_id) or case_id in budgets or not number(limit) or limit <= 0:
+            raise ValueError("invalid or duplicate frozen case budget")
+        budgets[case_id] = limit
+    return budgets
+
+
+def summarize(data, rubrics, cases=None):
+    budgets = frozen_budgets(read_json(ROOT / "evals/cases.json") if cases is None else cases)
     if data.get("schema_version") != 1 or rubrics.get("schema_version") != 1:
         raise ValueError("unsupported schema")
     rules = {}
@@ -106,6 +141,8 @@ def summarize(data, rubrics):
         if r["id"] in rules or not number(r["min_score"]) or r["min_score"] > 100 or not number(r["quality_margin"]) or r["quality_margin"] > 100:
             raise ValueError("invalid rubric")
         rules[r["id"]] = r
+    if set(budgets) != set(rules):
+        raise ValueError("frozen cases and rubrics must have the same case IDs")
     pairs = defaultdict(dict)
     for run in data["runs"]:
         case = run.get("case_id")
@@ -127,6 +164,8 @@ def summarize(data, rubrics):
             sa, sb = a.get("settings"), b.get("settings")
             if not settings_known(sa) or not settings_known(sb):
                 row["status"] = "settings_unknown"
+            elif sa["time_limit_seconds"] != budgets[case] or sb["time_limit_seconds"] != budgets[case]:
+                row["status"] = "case_budget_mismatch"
             elif normalized_settings(sa) != normalized_settings(sb):
                 row["status"] = "settings_mismatch"
             else:
@@ -156,13 +195,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=Path)
     parser.add_argument("--rubrics", type=Path, default=ROOT/"evals/rubrics.json")
+    parser.add_argument("--cases", type=Path, default=ROOT/"evals/cases.json",
+                        help="explicitly frozen case definitions; defaults to shipped cases")
     args = parser.parse_args()
     try:
-        read = lambda path: json.loads(path.read_text(encoding="utf-8-sig"))
-        result = summarize(read(args.runs), read(args.rubrics))
+        # All case and rubric definitions are supplied independently of run records.
+        result = summarize(read_json(args.runs), read_json(args.rubrics), read_json(args.cases))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as err:
         parser.error(str(err))
-    print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    # ASCII JSON escapes retain all Unicode data and work on non-UTF-8 Windows pipes.
+    print(json.dumps(result, indent=2, ensure_ascii=True, allow_nan=False))
 
 
 if __name__ == "__main__":

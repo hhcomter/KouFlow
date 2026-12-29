@@ -13,18 +13,22 @@
 
 ## 記錄與彙整
 
-從 [record.template.json](record.template.json) 複製一份新紀錄，將 cases.json 對應的 case_id 與 trial 填入。固定 settings：model（實際名稱）、reasoning、fast（布林或明確不支援時 unsupported）、platform、toolset（可使用的工具/代理列表；沒有則空列表）、initial_hash／followup_hash（共同需求/附件與追加指令的 SHA-256）、time_limit_seconds。可以另加已固定的環境/資源欄位，兩邊需一致。不能驗證的設定填 null 或 unknown，不會視為匹配。兩邊 actual settings 有差異時留下實際值，不改成看似一致。
+從 [record.template.json](record.template.json) 複製一份新紀錄，將 cases.json 對應的 case_id 與 trial 填入。固定 settings：model（實際名稱）、reasoning、fast（布林或明確不支援時 unsupported）、platform、toolset（可使用的工具/代理列表；沒有則空列表）、initial_hash／followup_hash（共同需求/附件與追加指令的 SHA-256）、time_limit_seconds。可以另加已固定的環境/資源欄位，兩邊需一致。不能驗證的設定填 null 或 unknown，不會視為匹配。兩邊 actual settings 有差異時留下實際值，不改成看似一致。 加入可選資源設定時，其巢狀欄位也必須已知；兩邊相同的 null、unknown 或 inherit 不代表已匹配。未報錯但不相容的紀錄會保留為排除配對。
 
 quality.status=completed 表示真實交付已驗；其餘 failed/blocked/timeout 皆不參與效率比較。quality.blind、required_pass、score（0–100）和 evidence（可選）由評審填寫。評審不知道 A/B 身份、成本或模型提速結果。
+
+時間限制以凍結的 cases.json 為準，不准在兩組紀錄中一起改大；不符標為 case_budget_mismatch。若事先自訂測題或時間預算，另存一份 cases.json、rubrics.json 並在執行前固定（兩者 case ID 必須一致），使用 --cases 與 --rubrics 明確選用；不可在取得成果後更改。不能驗證兩組真的遵循紀錄時，仍不得主張節省。
 
 在 repo 根目錄執行：
 
 ```sh
 python scripts/benchmark_summary.py path/to/runs.json
 python scripts/benchmark_selftest.py
+# Optional custom cases and rubric, frozen before the runs:
+# python scripts/benchmark_summary.py path/to/runs.json --cases custom-cases.json --rubrics custom-rubrics.json
 ```
 
-輸出 JSON 逐對保留狀態及基線／實驗成本；摘要僅列符合條件的成對中位數，並公布配對數。正值代表 KouFlow 觀察到較少的 token/時間，負值代表較多。不可將少數可比較資料當全部樣本。沒有有效數據時是 null，不是 0% 節省。腳本不評估實際產物、也不查供應商帳單；來源和盲評需人或真工具確認。
+輸出標準 JSON（非 ASCII 字元可能以逸出形式呈現、JSON 解析後文字不變），逐對保留狀態及基線／實驗成本；摘要僅列符合條件的成對中位數，並公布配對數。正值代表 KouFlow 觀察到較少的 token/時間，負值代表較多。不可將少數可比較資料當全部樣本。沒有有效數據時是 null，不是 0% 節省。腳本不評估實際產物、也不查供應商帳單；來源和盲評需人或真工具確認。
 
 ## English quick start
 

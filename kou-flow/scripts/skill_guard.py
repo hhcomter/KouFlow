@@ -147,7 +147,8 @@ def alias_appendix(root):
     path = Path(root) / "references" / "commands.json"
     if not path.is_file():
         return ""
-    routes = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)["routes"]
+    registry = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    routes = registry["routes"]
     # Generated from the canonical registry, not a separate handwritten list.
     rows = ["## Command alias appendix (generated from references/commands.json)",
             "These are semantic aliases, not native platform commands. "
@@ -157,6 +158,8 @@ def alias_appendix(root):
         examples = ", ".join(row.get("natural_examples", []))
         rows.append("- " + row["command"] + ": " + (aliases or "(none)") +
                     ("; natural examples: " + examples if examples else ""))
+    for row in registry.get("modifiers", []):
+        rows.append("- Modifier / 修飾詞 " + row["command"] + ": " + ", ".join(row["aliases"]) + "; " + row.get("summary",""))
     return "\n".join(rows)
 
 
@@ -175,6 +178,7 @@ def make_universal(root):
     version = ".".join(map(str,skill_version(root)))
     blocks = [f"# KouFlow v{version} Beta \u2014 universal / \u901a\u7528\u55ae\u6a94",
               "\u6b64\u6a94\u7531\u539f\u7248 Skill \u8207\u6240\u6709 Markdown \u53c3\u8003\u81ea\u52d5\u7522\u751f\u3002\u53ea\u8b80\u4f7f\u7528\uff1b\u5982\u679c\u652f\u63f4\u539f\u751f Skill\uff0c\u512a\u5148\u5b89\u88dd ZIP\u3002\u6c92\u6709\u8173\u672c\u6216\u5b50\u4ee3\u7406\u80fd\u529b\u6642\u5982\u5be6\u964d\u7d1a\uff0c\u4e0d\u5ba3\u7a31\u6e2c\u8a66\u5df2\u57f7\u884c\u3002"]
+    blocks.append("純聊天版的相對連結指向同檔模組或命令別名附錄，沒有獨立 JSON 或腳本檔案；按目前任務使用相關段落，不在每輪重新載入整包。")
     for p in module_paths(root):
         blocks.extend(["## \u6a21\u7d44\uff1a" + p.name, p.read_text(encoding="utf-8").strip()])
     aliases = alias_appendix(root)

@@ -12,6 +12,74 @@ class Routing(unittest.TestCase):
             for cmd in [row['command']]+['/Kou_'+x for x in row['aliases']]:
                 self.assertEqual(resolve(cmd)['id'],row['id'],cmd)
             self.assertTrue((ROOT/row['reference']).is_file())
+    def test_suffix_natural_no_space(self):
+        self.assertEqual(resolve("你的視頻故事不好看/kou")["id"],"navigate")
+        self.assertEqual(resolve("你的視頻故事不好看/kou")["status"],"explicit")
+    def test_suffix_natural_with_space(self):
+        self.assertEqual(resolve("先幫我理解故事 /Kou_開燈")["id"],"understand")
+    def test_suffix_english_with_space(self):
+        self.assertEqual(resolve("review this /Kou_Rush")["mode"],"rush")
+    def test_suffix_go_with_context(self):
+        self.assertEqual(resolve("照剛剛推薦做/Kou_Go",True)["mode"],"continue")
+    def test_suffix_unknown(self):
+        self.assertEqual(resolve("幫我執行/Kou_不存在")["status"],"unknown")
+    def test_suffix_not_path(self):
+        for value in ("https://example.org/kou","請看 D:/docs/kou","請開啟/資料夾/kou","example/kou","請開啟./kou"):
+            self.assertNotEqual(resolve(value)["status"],"explicit",value)
+    def test_suffix_not_quoted(self):
+        for value in ('他說「請幫我做/kou」','舉例：你的影片不好看/kou','請說明指令 /Kou','怎麼用 /Kou','他打了 `/kou`'):
+            self.assertNotEqual(resolve(value)["status"],"explicit",value)
+    def test_suffix_multiple_context(self):
+        self.assertEqual(resolve("先理解 /Kou_理解 再 /Kou_迭代")["status"],"context")
+    def test_bare_kou_navigate(self):
+        for value in ("Kou","ＫＯＵ","Kou！","Kou流"):
+            self.assertEqual(resolve(value)["id"],"navigate",value)
+    def test_active_shortcut_trailing_punctuation(self):
+        for value in ("Go!","go go。","Rush！","衝。"):
+            self.assertEqual(resolve(value,True)["status"],"active-alias",value)
+        self.assertNotEqual(resolve("Go?",True)["status"],"active-alias")
+        self.assertNotEqual(resolve("Go!",False)["status"],"active-alias")
+    def test_norm_separator(self):
+        for value in ("幫我改一下，/Kou","幫我改一下，/Kou_Rush！"):
+            self.assertEqual(resolve(value)["status"],"explicit",value)
+    def test_stop_command_is_context(self):
+        for value in ("不要執行/Kou_Go","停止 /Kou_Rush","/Kou_Go 先暫停，別執行","/Kou_Go，取消","do not run /Kou_Rush","先不要做 /Kou_Go","不用 /Kou_Rush"):
+            self.assertEqual(resolve(value,True)["status"],"context",value)
+    def test_command_discussion_is_context(self):
+        for value in ("/Kou 是什麼意思？","/Kou_Rush 是例子","what is /Kou?","explain /Kou","how to use /Kou","幫我說明/Kou_Rush","只要解釋 /Kou_Rush"):
+            self.assertEqual(resolve(value)["status"],"context",value)
+    def test_shell_and_url_are_not_commands(self):
+        for value in ("請讀 C:/kou","請讀 D：/kou","https://example.org?/kou","https://example.org:/kou","GET /kou","curl /kou","cd /kou"):
+            self.assertNotEqual(resolve(value)["status"],"explicit",value)
+    def test_valid_task_with_constraints(self):
+        for value in ("請你研究停止條件 /Kou_Rush","不要改UI，只修bug /Kou_Rush","/Kou_Rush：請研究不要浪費額度的方式"):
+            self.assertEqual(resolve(value)["status"],"explicit",value)
+    def test_more_modifier_explicit(self):
+        for value in ("/Kou_More","/Kou_更多","幫我深入研究/Kou_More"):
+            answer=resolve(value, True)
+            self.assertEqual(answer["mode"],"more",value)
+            self.assertEqual(answer["status"],"explicit",value)
+    def test_more_active_only(self):
+        for value in ("More","更多","加強","加强","增大","加大！"):
+            self.assertEqual(resolve(value,True)["mode"],"more",value)
+            self.assertNotEqual(resolve(value,False)["status"],"active-alias",value)
+    def test_more_normal_text_not_modifier(self):
+        for value in ("加大UI","更多圖片","你說的More是什麼意思","不要執行/Kou_More","說明 /Kou_More"):
+            self.assertNotEqual(resolve(value,True).get("mode"),"more",value)
+    def test_router_composition_entry(self):
+        r=resolve("/kou 深度搜索 rush 佈局 go")
+        self.assertEqual(r["status"],"chain")
+        self.assertEqual([x["id"] for x in r["steps"]],["research","plan","navigate"])
+        self.assertTrue(r["steps"][0]["rush"])
+        self.assertEqual(r["steps"][-1]["mode"],"continue")
+    def test_router_more_scope(self):
+        r=resolve("/kou 深度搜索 more 佈局 go")
+        self.assertEqual([s["more"] for s in r["steps"]],[False,True,False])
+        r=resolve("/kou 全部 加強 深度搜索 佈局 go")
+        self.assertEqual([s["more"] for s in r["steps"]],[True,True,True])
+    def test_router_chain_cancel(self):
+        r=resolve("/kou 深度搜索 rush 佈局 go: 先不要執行")
+        self.assertEqual(r["status"],"context")
     def test_casefold(self): self.assertEqual(resolve('/kou_LIGHTON')['id'],'understand')
     def test_fullwidth(self): self.assertEqual(resolve('／Ｋｏｕ＿驗')['id'],'verify')
     def test_task_tail(self): self.assertEqual(resolve('/Kou_驗：看看是否正常')['id'],'verify')

@@ -3,7 +3,10 @@
 
 Use an independently obtained trusted release checksum. Run with host writes
 stopped, to an existing kou-flow installation, with a fresh external transaction
-directory on the same volume. Backups are retained. Recovery must only be run
+directory on the same volume. Supply canonical, non-linked paths (on macOS
+use the real path rather than aliases such as /var -> /private/var). User paths
+are deliberately not resolved through symlinks or junctions. Backups are retained.
+Recovery must only be run
 after the original updater has stopped; journaled renames are not a filesystem
 transaction against arbitrary concurrent modifications or power-loss damage.
 """

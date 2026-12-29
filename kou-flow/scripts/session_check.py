@@ -5,6 +5,7 @@ Checks caller-supplied context; cannot observe an AI host, discover task
 identity, enforce user consent, or make a stopped task runnable.
 """
 import json
+import math
 import sys
 
 IDENTITY_FIELDS = ("session", "project", "goal", "revision")
@@ -27,6 +28,16 @@ def check_go(state, current):
         saved, live = state.get(field), current.get(field)
         if not known(saved) or not known(live) or saved != live:
             return result("refresh", f"{field}_unknown_or_changed")
+    if "deadline" in state or "reserve_seconds" in state or "now" in current:
+        deadline, now, reserve = state.get("deadline"), current.get("now"), state.get("reserve_seconds", 0)
+        def numeric(value):
+            return isinstance(value, (int,float)) and not isinstance(value,bool) and math.isfinite(value)
+        if not all(numeric(v) for v in (deadline,now,reserve)) or reserve<0:
+            return result("refresh","invalid_time_budget")
+        if now>=deadline:
+            return result("refresh","deadline_expired")
+        if deadline-now<=reserve:
+            return result("refresh","deadline_reserve")
     status = state.get("status")
     if status == "in_progress":
         return result("resume", "continue_current_goal_only")

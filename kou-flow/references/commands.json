@@ -237,5 +237,21 @@
       "summary": "按收益分配最少有用代理、多視角並行、低成本可視化與總決策；空白先找方向",
       "reference": "references/rush.md"
     }
+  ],
+  "modifiers": [
+    {
+      "id": "more",
+      "command": "/Kou_More",
+      "aliases": [
+        "More",
+        "更多",
+        "加強",
+        "加强",
+        "增大",
+        "加大"
+      ],
+      "summary": "暫時強化當前階段或一輪；不永久更改配置",
+      "reference": "references/cost.md"
+    }
   ]
 }

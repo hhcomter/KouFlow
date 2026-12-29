@@ -170,5 +170,69 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(D("1")-D(c["qty"]),D("0.6"))
         self.assertNotEqual(data["market_sequence"][-1]-data["market_sequence"][-2],1)
 
+    def test_unknown_optional_resource_settings_block_comparison(self):
+        for unknown in (None, "", "unknown", {"agents": ["inherit"]}, ["unverified"]):
+            with self.subTest(unknown=unknown):
+                a,b = run("baseline"),run("kou")
+                a["settings"]["agent_budget"] = b["settings"]["agent_budget"] = unknown
+                p = report(a,b)["pairs"][0]
+                self.assertEqual(p["status"],"settings_unknown")
+                self.assertIsNone(p["token_saving_percent"])
+                self.assertIsNone(p["time_saving_percent"])
+
+    def test_known_optional_settings_remain_supported(self):
+        a,b = run("baseline"),run("kou")
+        a["settings"]["agent_budget"] = b["settings"]["agent_budget"] = {"workers": 2, "enabled": True}
+        self.assertEqual(report(a,b)["pairs"][0]["status"],"comparable")
+        b["settings"]["agent_budget"] = {"workers": 2, "enabled": 1}
+        self.assertEqual(report(a,b)["pairs"][0]["status"],"settings_mismatch")
+
+    def test_both_arms_cannot_change_frozen_time_budget(self):
+        a,b = run("baseline"),run("kou")
+        a["settings"]["time_limit_seconds"] = b["settings"]["time_limit_seconds"] = 999
+        p = report(a,b)["pairs"][0]
+        self.assertEqual(p["status"],"case_budget_mismatch")
+        self.assertIsNone(p["token_saving_percent"])
+        self.assertIsNone(p["time_saving_percent"])
+
+    def test_explicit_custom_frozen_cases(self):
+        a,b = run("baseline"),run("kou")
+        a["settings"]["time_limit_seconds"] = b["settings"]["time_limit_seconds"] = 999
+        cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        cases["cases"][0]["time_limit_seconds"] = 999
+        result = summarize({"schema_version": 1, "runs": [a,b]}, RUBRICS, cases)
+        self.assertEqual(result["pairs"][0]["status"],"comparable")
+
+    def test_frozen_case_definitions_must_match_rubrics(self):
+        cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        cases["cases"].pop()
+        with self.assertRaises(ValueError):
+            summarize({"schema_version": 1, "runs": []}, RUBRICS, cases)
+
+
+    def test_cli_custom_case_file_and_non_ascii_evidence(self):
+        import os
+        import subprocess
+        import sys
+        import tempfile
+        a,b = run("baseline"),run("kou")
+        a["settings"]["time_limit_seconds"] = b["settings"]["time_limit_seconds"] = 999
+        a["quality"]["evidence"] = "\u4e2d\u6587"
+        cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        cases["cases"][0]["time_limit_seconds"] = 999
+        with tempfile.TemporaryDirectory() as tmp:
+            runs_path = Path(tmp) / "runs.json"
+            cases_path = Path(tmp) / "cases.json"
+            runs_path.write_text(json.dumps({"schema_version":1, "runs":[a,b]}),encoding="utf-8")
+            cases_path.write_text(json.dumps(cases),encoding="utf-8")
+            cli = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/benchmark_summary.py"),
+                                  str(runs_path), "--cases", str(cases_path)],
+                                 capture_output=True, env=dict(os.environ, PYTHONIOENCODING="ascii"))
+            self.assertEqual(cli.returncode,0,cli.stderr)
+            p = json.loads(cli.stdout)["pairs"][0]
+            self.assertEqual(p["status"],"comparable")
+            self.assertEqual(p["baseline_quality"]["evidence"],a["quality"]["evidence"])
+
+
 if __name__ == "__main__":
     unittest.main()
