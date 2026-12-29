@@ -1,86 +1,140 @@
-# Kou流（KouFlow）
+<p align="center">
+  <img src="assets/kouflow-mascot.png" alt="KouFlow mascot giving two peace signs" width="240">
+</p>
+<h1 align="center">KouFlow · Kou流</h1>
+<p align="center"><strong>Think in goals. Work in flows. Ship with evidence.</strong></p>
+<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases">Download Beta</a> · <a href="LICENSE">MIT License</a> · <a href="#繁體中文">繁體中文 ↓</a></p>
 
-**v1.4 公開 Beta · MIT License**
+## English
 
-> 不必背一堆 AI 指令。先記住 Kou、Go、Rush，剩下交給工作流引導。
+**What if working with AI felt less like memorizing commands and more like having a capable teammate who knows what to do next?**
 
-A Chinese-first, portable AI workflow for research, coding, creative projects, verification and cost-aware collaboration.
+KouFlow is an open-source, Chinese-first, portable Agent Skill for turning ideas into verified results. It brings together goal discovery, research, implementation, debugging, independent review, delivery, and continuous learning. Built for people who want to get things done, not spend their time managing AI.
 
-繁體中文、可攜式 AI 工作流。以使用者真正想達到的結果為核心，透過按需載入、可重複使用的腳本和真實驗收，提高每次工作產出並減少不必要成本。適用軟體、網站、研究與一般工作；遊戲專精按需載入。
+Start with just three words:
 
-## 從零開始（3 步）
+| Command | What happens |
+| --- | --- |
+| **Kou** | Find your next move, even when you don't know where to start. |
+| **Go** | Pick the recommended path and execute one meaningful iteration. |
+| **Rush** | Organize only the agents that add value, work in parallel where possible, and bring their evidence back to one decision-maker. |
 
-1. 到 [Releases](https://github.com/hhcomter/KouFlow/releases) 下載完整包；若要匯入 Skills，取出 skill-only ZIP。
-2. 在你使用的 AI 中載入 kou-flow（或提供通用 Markdown），第一次輸入 /Kou。
-3. 選一次適合自己的配置，之後直接用自然語言說需求。
+No massive command manual required. Talk naturally in your active work session. When a decision truly needs you, KouFlow explains the trade-off and asks a short question.
 
-| 記住這三個詞 | 能做什麼 |
-|---|---|
-| **Kou** | 跟著引導找到下一步 |
-| **Go** | 接受最佳建議，向前完成一輪 |
-| **Rush** | 用最少必要代理多角度研究、分工與統合 |
+### Why try KouFlow?
 
-如果想看全部功能，問「Kou 有哪些指令？」即可。
+- **One workflow, many tasks:** software, research, creative work, game prototypes and everyday projects.
+- **Human-friendly by design:** warm, patient guidance, natural language, and short recommendations rather than endless menus.
+- **Cost-aware collaboration:** choose the smallest effective model, context, tool or team; spend more only where it helps. Rush shows real agent roles and progress, not invented activity.
+- **Learn from mistakes:** use `/Kou_犯錯` (an alias of Upgrade) to turn recurring mistakes into reproducible regression checks, tests or executable safeguards instead of piling up Markdown.
+- **Evidence over promises:** distinguish what passed, what failed, and what could not be tested. Reuse existing work and deliver reversible, verified changes.
+- **Portable and extensible:** the same Skill can run in compatible agent environments. Game development and iOS porting guidance are loaded only when relevant.
 
-## 安裝與啟動
+### Try it in 60 seconds
 
-- Codex：將 kou-flow 目錄放進專案 .agents/skills/，或個人 Skills 資料夾（依 Codex 版本，常見 ~/.agents/skills/ 或 ~/.codex/skills/），初次選取 Kou流或 $kou-flow。
-- Claude Code：將同一 kou-flow 目錄放進 .claude/skills/，以 /kou-flow 啟動。
-- 其他平台：若支援 Agent Skills，匯入相同資料夾或 ZIP；否則直接讀 SKILL.md 和需要的 references。
-- 先說「使用 Kou流，/Kou」，首次引導配置，後續按上下文推薦技能。中文命令是語意別名，非保證宿主原生 slash 命令。
+1. Download the [full Beta package](https://github.com/hhcomter/KouFlow/releases), or the skill-only ZIP if your AI supports importing Skills.
+2. Install or load the `kou-flow` folder in your agent. For a chat-only AI, provide the universal Markdown file instead.
+3. Say **Kou** (or `/Kou`), choose your configuration once, and describe your goal in one sentence. Later, simply say **Go** or **Rush**.
 
-## 14 個核心入口
+Example:
 
-| 命令 | 目的 |
-|---|---|
-| /Kou | 萬用導航 |
-| /Kou_領域展開 | 平台能力、模型、推理與預算配置 |
-| /Kou_理解 | 釐清目標 |
-| /Kou_深度搜索 | 查證、研究 |
-| /Kou_佈局 | 確立風險與計畫 |
-| /Kou_迭代 | 實作與改進 |
-| /Kou_追查 | 重現、修正根因 |
-| /Kou_審視 | 獨立審查 |
+> I want to create a small playable prototype, but I'm not sure what it should be. Kou.
+> Go.
+> Rush — investigate how the physics and UI could be improved without wasting tokens.
+
+### Installation
+
+| Environment | How to start |
+| --- | --- |
+| Codex | Put `kou-flow` in the supported project or personal Skills directory (commonly `.agents/skills/` or `.codex/skills/`, depending on the host). Select `$kou-flow` and say `/Kou`. |
+| Claude Code | Put the same folder in `.claude/skills/` and activate `/kou-flow`, then say `/Kou`. |
+| Other Agent Skills hosts | Import the skill folder or skill-only ZIP using the host's skill manager. |
+| Chat-only AI | Provide the universal Markdown file and ask the AI to use it for the task. |
+
+The commands are semantic aliases interpreted by the loaded Skill, not guaranteed native slash commands on every platform. Existing sessions can explicitly reload the updated Skill without discarding project progress.
+
+### Quality and scope
+
+The v1.4.1 Beta has **78 deterministic tool and fixture tests** (44 routing/configuration, 13 release verification, 21 IPA tooling). These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
+
+Run the tests locally with Python 3.9+:
+
+```sh
+python kou-flow/scripts/kou_selftest.py
+python kou-flow/scripts/selftest.py
+python kou-flow/scripts/ios_selftest.py
+```
+
+---
+
+## 繁體中文
+
+**如果和 AI 一起工作，不再需要背一堆指令，也不用每次從頭解釋，只要說出你想完成的事情呢？**
+
+Kou流 是一套開源、中文友善、可攜式 AI 工作流 Skill。把想法變成可驗證的成果，讓 AI 幫你理解、研究、執行、找錯、驗收、交付，並將經驗沉澱成下一次就能使用的方法。
+
+**不用變成提示詞專家，照樣能讓 AI 開工。** 先記住三個詞：
+
+| 指令 | 它會做什麼 |
+| --- | --- |
+| **Kou** | 不知道下一步或腦袋一片空白？幫你找到方向。 |
+| **Go** | 自動採用最佳可行建議，完成一輪有價值的迭代。 |
+| **Rush** | 以最少必要代理多角度分工，呈現真實進度，由主代理統合證據並做決策。 |
+
+同一個工作對話啟用後，可以直接用自然語言交辦，不必一句話帶一個指令。遇到真正需要你決定的事，AI 才會用白話提出簡短的選擇。
+
+### 為什麼值得試試？
+
+- **通用而非單一工具：** 開發程式、創作、研究、遊戲製作、日常工作都能使用。
+- **有溫度的 AI：** 溫柔、耐心的大姐姐式引導，不要求你背說明書。
+- **降本增效：** 少讀不相關資料、少派重複工、簡單問題用簡單方法；重要問題才動用更強模型或多人。
+- **錯過一次，就想辦法不要再犯：** `/Kou_犯錯` 把錯誤轉化成回歸測試、程式防護或確認關卡，而不是堆積一疊無人閱讀的 MD。
+- **真實驗收：** 不把未測的結果假裝成 PASS，保留可回退的方案與證據。
+- **跨平台：** 同一個 Skill 可用在相容的 AI 平台；遊戲與 iOS 移植專精按需載入，不讓一般任務負擔額外上下文。
+
+### 第一次怎麼用？
+
+1. 到 [Releases](https://github.com/hhcomter/KouFlow/releases) 下載完整版。
+2. 將其中的 skill-only ZIP 或 kou-flow 資料夾導入你的 AI；不支援 Skills 就讀通用 Markdown。
+3. 輸入 **Kou**，依提示完成一次配置，再用一句話說出你想做的事。
+
+之後只要說 **Go**、**Rush** 或直接描述需求即可。若想看完整指令，直接問「Kou 有哪些指令？」
+
+### 14 個核心入口
+
+| 指令 | 作用 |
+| --- | --- |
+| /Kou | 萬用導航，Go 可採推薦完成一輪 |
+| /Kou_領域展開 | 初次配置、模型、推理與預算 |
+| /Kou_理解 | 釐清真正目標（開燈） |
+| /Kou_深度搜索 | 研究與事實查證 |
+| /Kou_佈局 | 風險、計畫與分工 |
+| /Kou_迭代 | 實作與優化 |
+| /Kou_追查 | 重現並找到根因 |
+| /Kou_審視 | 獨立審查與自我反思 |
 | /Kou_驗 | 真實驗收 |
-| /Kou_對決 | 公平比較 |
-| /Kou_交接 | 交付、接手 |
-| /Kou_升級 | 經驗沉澱、規則機械化（no-prose） |
-| /Kou_省 | 當下節省成本並完成工作 |
-| /Kou_Rush | 省額度多代理並行、可視化與總決策 |
+| /Kou_對決 | 公平對照與盲測 |
+| /Kou_交接 | 接手、交付與備份 |
+| /Kou_升級 | 經驗沉澱、no-prose、防止再犯（犯錯） |
+| /Kou_省 | 在品質不打折的前提下找節流方案 |
+| /Kou_Rush | 高效多代理分工、研究、整合 |
 
-按需使用，不必每件小事跑全套。語意誤用時 AI 應確認實際意圖，必要才詢問。
+### 跨平台與驗收
 
-## 測試
+Codex 使用 Skill 資料夾及 `$kou-flow`；Claude Code 使用 `.claude/skills/kou-flow` 及 `/kou-flow`。其他相容平台可匯入相同 Skill，不支援的 AI 則提供通用 MD。中文指令是技能語意別名，並非每個平台原生 slash 命令。
 
-Python 3.9+，標準庫；不需外部模型 API。
+v1.4.1 Beta：44 項路由／配置、13 項驗收 fixture、21 項 IPA 工具 fixture，合計 **78 項通過**。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
 
-- python kou-flow/scripts/kou_selftest.py
-- python kou-flow/scripts/selftest.py
+---
 
-首發測試結果：38 項路由／配置測試、13 項驗收 fixture、21 項 IPA 工具 fixture（共 72 項）。精確命令、別名、配置防錯與驗收工具的測試，不代表不同 AI 宿主已經完成端到端實測，亦不保證固定 token 節省率。
+### Credits & License · 致謝與授權
 
-## 來源
+KouFlow is independently designed by KOU, informed by practical user workflows and the ideas of [Poteto's Pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan), including the [portable mirror](https://github.com/backnotprop/pstack/tree/dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44).
 
-KouFlow 由 KOU 主導設計，結合實際使用者工作流與 Pstack 的方法。感謝 [Poteto / Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack) 及 [Pstack 便攜鏡像](https://github.com/backnotprop/pstack)。參考版本 [dc8edf6](https://github.com/backnotprop/pstack/tree/dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44)。採 MIT，保留原作者版權與授權聲明，見 [LICENSE](LICENSE) 及 kou-flow/LICENSE。本專案非 Pstack 官方分支或 OpenAI、Anthropic、xAI 官方產品，未包含任何私人遊戲工程、個人聊天紀錄或模型金鑰。
+Kou流 感謝土豆姐與 Pstack 開源專案。程式與文件採 [MIT License](LICENSE)，保留原版權聲明。Mascot artwork is used for project branding; its presence does not grant rights beyond those held by its creator. This is an independent project, not an official product of OpenAI, Anthropic, xAI or Pstack.
 
-官方格式：https://agentskills.io/ ，https://learn.chatgpt.com/docs/build-skills 。
+- [Agent Skills specification](https://agentskills.io/)
+- [OpenAI Skills documentation](https://learn.chatgpt.com/docs/build-skills)
+- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-## iOS 移植專精（v1.1）
-
-涉及 iPhone、IPA、Windows 本地跨平台、Switch/NX2Apple 或 Xbox 時自動讀取 ios-porting.md，按引擎/來源選對工具、迭代優化、封裝驗收。既有合法建置的 .app 可以在 Windows 打包為 IPA；Apple SDK 授權與正式簽名/裝置相容性需確認，不能保證任意遊戲無 Mac 原生建置。
-
-- python kou-flow/scripts/ios_project_probe.py PROJECT
-- python kou-flow/scripts/ipa_pack.py APP.app OUTPUT.ipa --confirm-authorized
-- python kou-flow/scripts/ipa_audit.py OUTPUT.ipa
-- python kou-flow/scripts/ios_selftest.py
-
-所有工具均無下載、無簽名繞過、不改來源。合成 fixture 檢查不能代替真實 iPhone。參考 ios-porting.md 的官方來源；不要將個人遊戲、SDK 或秘密資訊放進開源專案。
-## v1.2 單鍵循環
-
-第一次 /Kou 配置後，同一個工作對話自然說話即可；不用反覆輸入指令。每次有實質成果後，AI 重用現有證據低成本復盤，提供最多兩個下一步、推薦與取捨；輸入 /Kou_Go（在已啟用且任務明確時也可以 Go、go go、繼續），採推薦完成下一個有界迭代。重大歧義或需權限時，只問一句；用戶說好、A/B 或不用即可。普通聊天、停止、沒必要再做時不啟動下一輪；Go 不是無限施工或外部操作授權。
-
-## v1.3 Rush
-輸入 /Kou_Rush 或在啟用的工作上下文說「衝」「沖」「Rush」。可以從零開始；有既有目標則從現況找方向。主代理先評估值不值得分工，通常 2–3 個必要切片；單人更省則不派人。真正代理進度／輕量看板、證據去重、統合與驗收。沒有代理工具時明說依序完成，沒有用量資料不宣稱固定節省率。Go 是推薦下一輪；Rush 是一次高效並行波次。來源與操作實例見 kou-flow/references/rush.md。
-
-## v1.4 溫柔啟動
-Kou流預設採自然、有耐心的大姐姐式回話；先接住需求再執行，尊重個人語氣偏好，不犧牲客觀判斷或浪費 token。
+<p align="center"><strong>One idea. One conversation. Keep moving forward.</strong><br>從一個想法開始，讓成果持續進化。</p>

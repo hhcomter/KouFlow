@@ -47,6 +47,14 @@ class Routing(unittest.TestCase):
     def test_rush_stop(self): self.assertEqual(resolve('先別衝',True)['status'],'semantic')
     def test_rush_tail(self): self.assertEqual(resolve('/Kou_Rush：比較三種方案')['reference'],'references/rush.md')
     def test_rush_no_permission(self): self.assertIn('authorization',resolve('衝',True)['action'])
+    def test_mistake_explicit(self): self.assertEqual(resolve('/Kou_犯錯')['id'],'evolve')
+    def test_mistake_simplified(self): self.assertEqual(resolve('/Kou_犯错')['id'],'evolve')
+    def test_mistake_active_only(self):
+        self.assertEqual(resolve('犯錯',True)['id'],'evolve')
+        self.assertEqual(resolve('犯錯')['status'],'semantic')
+    def test_mistake_quoted(self): self.assertEqual(resolve('「犯錯」是什麼意思',True)['status'],'context')
+    def test_mistake_ordinary(self): self.assertEqual(resolve('我今天犯錯了',True)['status'],'semantic')
+    def test_mistake_no_permission(self): self.assertIn('authorization',resolve('/Kou_犯錯')['action'])
     def test_no_permission(self): self.assertIn('authorization',resolve('/Kou_迭代')['action'])
 class Profile(unittest.TestCase):
     def setUp(self):self.p=json.loads((ROOT/'references/profile.template.json').read_text())

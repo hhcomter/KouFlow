@@ -186,12 +186,17 @@
         "進化",
         "沉澱",
         "吸收經驗",
-        "no-prose"
+        "no-prose",
+        "犯錯",
+        "犯错"
       ],
       "natural_examples": [
         "提煉經驗",
         "精簡MD",
-        "把規則變成測試"
+        "把規則變成測試",
+        "犯錯",
+        "以後不能再犯",
+        "把錯誤變成可執行檢查"
       ],
       "summary": "方法升級及 no-prose",
       "reference": "references/handoff-evolve.md"

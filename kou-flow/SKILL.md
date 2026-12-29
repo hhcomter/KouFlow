@@ -3,7 +3,7 @@ name: kou-flow
 description: Kou流，繁中通用工作流。用於使用者明確要求 Kou、Kou流、/Kou 或中文招式時，也適用明確要求以 Kou 方法進行研究、設計、實作、修錯、實測、比較、交接、成本優化或精進工作方法。按任務選擇少量模組；不將一般聊天或單純遊戲開燈誤判成技能。
 ---
 
-# Kou 的流派｜Kou流 v1.4
+# Kou 的流派｜Kou流 v1.4.1
 
 以使用者想達成的成果為中心：理解、證據、最小有效工作、可靠交付、累積可重用能力。不是模型、第三方服務或額度加速器。目標是提高每次工作產出／成本，不以省錢為理由少做必要驗收。使用者不必記指令。
 
@@ -38,7 +38,7 @@ description: Kou流，繁中通用工作流。用於使用者明確要求 Kou、
 | /Kou_驗 | 真實運行與可重現驗收 | review-verify-compare.md |
 | /Kou_對決 | 公平比較方案、工作流、模型 | review-verify-compare.md |
 | /Kou_交接 | 交付、發佈準備、接手 | handoff-evolve.md |
-| /Kou_升級 | 經驗沉澱、no-prose、更新技能 | handoff-evolve.md |
+| /Kou_升級 | 犯錯防復發、經驗沉澱、no-prose、更新技能 | handoff-evolve.md |
 | /Kou_省 | Token、節流、當下找最低成本可行路徑 | cost.md |
 | /Kou_Rush | 最小必要多代理、多角度研究、快速整合與可視化 | rush.md |
 

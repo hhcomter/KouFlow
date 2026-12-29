@@ -30,6 +30,9 @@ def resolve(text, active=False):
     if active and inp in ('rush','rush rush','rushrush','衝','沖','冲','衝衝','沖沖','冲冲','swarm'):
         row=next(r for r in routes if r['id']=='rush')
         return {'status':'active-alias','id':'rush','command':row['command'],'reference':row['reference'],'mode':'rush','action':'check current goal, budget, actual tools and authorization; clarify only if no useful context'}
+    if active and inp in ('犯錯','犯错'):
+        row=next(r for r in routes if r['id']=='evolve')
+        return {'status':'active-alias','id':'evolve','command':row['command'],'reference':row['reference'],'action':'check current task, actual error evidence and authorization; do not infer a fault from ordinary text'}
     if active and inp in ('token','省token','節流','省額度'):
         row=next(r for r in routes if r['id']=='economy')
         return {'status':'active-alias','id':row['id'],'command':row['command'],'reference':row['reference'],'action':'check current task and intent'}
