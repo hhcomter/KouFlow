@@ -1,8 +1,9 @@
 <p align="center">
-  <img src="assets/kouflow-mascot.png" alt="KouFlow mascot giving two peace signs" width="240">
+  <img src="assets/kouflow-hero.jpg" alt="KouFlow | KOU · GO · RUSH | Think in goals. Ship with evidence." width="100%">
 </p>
 <h1 align="center">KouFlow · Kou流</h1>
 <p align="center"><strong>Think in goals. Work in flows. Ship with evidence.</strong></p>
+<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/tool%20tests-78%20passing-249c81" alt="78 tool tests passing"></p>
 <p align="center"><a href="https://github.com/hhcomter/KouFlow/releases">Download Beta</a> · <a href="LICENSE">MIT License</a> · <a href="#繁體中文">繁體中文 ↓</a></p>
 
 ## English
