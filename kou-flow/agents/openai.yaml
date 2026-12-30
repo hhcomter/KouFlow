@@ -1,4 +1,4 @@
 interface:
   display_name: "Kou流"
-  short_description: "繁中萬用 AI 工作流、降本增效與實際驗收"
+  short_description: "繁簡中文通用 AI 工作流、降本增效與實際驗收"
   default_prompt: "使用 $kou-flow，/Kou 幫我選最適合的招式。"

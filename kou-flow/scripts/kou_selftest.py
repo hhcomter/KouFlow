@@ -12,6 +12,31 @@ class Routing(unittest.TestCase):
             for cmd in [row['command']]+['/Kou_'+x for x in row['aliases']]:
                 self.assertEqual(resolve(cmd)['id'],row['id'],cmd)
             self.assertTrue((ROOT/row['reference']).is_file())
+    def test_bilingual_explicit_routes(self):
+        pairs = {
+            "領域展開": "领域展开", "設定": "设定", "開燈": "开灯",
+            "查證": "查证", "佈局": "布局", "規劃": "规划",
+            "開工": "开工", "實作": "实作", "優化": "优化",
+            "偵查": "侦查", "除錯": "除错", "審視": "审视",
+            "審查": "审查", "驗": "验", "驗收": "验收", "測試": "测试",
+            "對決": "对决", "盲測": "盲测", "升級": "升级",
+            "進化": "进化", "沉澱": "沉淀", "吸收經驗": "吸收经验",
+            "犯錯": "犯错", "節流": "节流", "衝": "冲", "加強": "加强",
+        }
+        for traditional, simplified in pairs.items():
+            with self.subTest(simplified=simplified):
+                expected = resolve("/Kou_" + traditional)
+                actual = resolve("/Kou_" + simplified)
+                self.assertEqual(actual, expected)
+    def test_bilingual_natural_active_and_context(self):
+        for traditional, simplified in (("繼續", "继续"), ("節流", "节流"), ("省額度", "省额度"), ("犯錯", "犯错")):
+            with self.subTest(simplified=simplified):
+                self.assertEqual(resolve(simplified, True), resolve(traditional, True))
+                self.assertNotEqual(resolve(simplified)["status"], "explicit")
+        for value in ("不要执行/Kou_开灯", "/Kou_审视 是什么意思？", "举例：/Kou_验收", "先暂停 /Kou_升级"):
+            self.assertNotEqual(resolve(value, True)["status"], "explicit", value)
+        for value in ("我想开灯", "游戏里的开灯按钮", "今天犯错了"):
+            self.assertEqual(resolve(value, True)["status"], "semantic", value)
     def test_suffix_natural_no_space(self):
         self.assertEqual(resolve("你的視頻故事不好看/kou")["id"],"navigate")
         self.assertEqual(resolve("你的視頻故事不好看/kou")["status"],"explicit")

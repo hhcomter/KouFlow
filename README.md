@@ -3,8 +3,8 @@
 </p>
 <h1 align="center">KouFlow · Kou流</h1>
 <p align="center"><strong>Think in goals. Work in flows. Ship with evidence.</strong></p>
-<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/tool%20checks-245%20passing-249c81" alt="245 deterministic checks passing"></p>
-<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases">Download Beta</a> · <a href="LICENSE">MIT License</a> · <a href="#繁體中文">繁體中文 ↓</a></p>
+<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases"><img src="https://img.shields.io/github/v/release/hhcomter/KouFlow?include_prereleases&amp;label=Beta&amp;color=7958a0" alt="Beta release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6c91bf" alt="MIT License"></a> <img src="https://img.shields.io/badge/test%20suites-9%20passing-249c81" alt="9 deterministic suites passing"></p>
+<p align="center"><a href="https://github.com/hhcomter/KouFlow/releases">Download Beta</a> · <a href="LICENSE">MIT License</a> · <a href="#中文繁體簡體皆可">中文 ↓</a></p>
 
 ## English
 
@@ -23,6 +23,8 @@ Start with just three words:
 No massive command manual required. Talk naturally in your active work session. When a decision truly needs you, KouFlow explains the trade-off and asks a short question.
 
 ### New in 1.5 • Compose your workflow
+
+**Language support (v1.5.1):** Traditional and Simplified Chinese command aliases work interchangeably, including mixed-script chains. Responses follow the user’s language preference. English aliases are unchanged.
 
 <p align="center"><img src="assets/kouflow-1.5-compose.png" alt="More brightens Research only; All More brightens Research, Plan and Go" width="100%"></p>
 
@@ -84,7 +86,7 @@ The commands are semantic aliases interpreted by the loaded Skill, not guarantee
 
 **Safe by default, evolvable by design.** Daily commands never rewrite the installed skill. Skill changes use an isolated candidate, integrity checks, a versioned release and a rollback copy. Universal builds include all Markdown modules; guard checks are not OS sandboxing.
 
-The baseline v1.4.2 Beta passed **92 deterministic tool and fixture tests**. v1.5.0 passes **245 deterministic tool and fixture checks across nine suites on the development Windows environment**. The v1.4.3 [paired exploratory smoke check](evals/smoke-v1.4.3.md) also passed the initial specialist tasks in both arms; no measured savings are claimed. Run all suites below. These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
+The baseline v1.4.2 Beta passed **92 deterministic tool and fixture tests**. v1.5.0 passed **245 deterministic tool and fixture checks across nine suites on the development Windows environment**; v1.5.1 passes the same nine suites with additional bilingual regression checks. The v1.4.3 [paired exploratory smoke check](evals/smoke-v1.4.3.md) also passed the initial specialist tasks in both arms; no measured savings are claimed. Run all suites below. These do not prove an LLM's behavior on every platform, actual device compatibility, or a fixed token-saving percentage. KouFlow adapts to the tools and permissions that really exist; it never creates new model access, quota, or signing capabilities.
 
 Run the tests locally with Python 3.9+:
 
@@ -94,7 +96,9 @@ python scripts/run_selftests.py
 
 ---
 
-## 繁體中文
+## 中文（繁體／簡體皆可）
+
+**语言支持 / 語言支援（v1.5.1）：** 繁体、简体均可输入，指令可混用，例如 `/Kou 开灯 查证 规划 验收 Go`；不要求转换成繁体，回复语言依用户偏好。
 
 **如果和 AI 一起工作，不再需要背一堆指令，也不用每次從頭解釋，只要說出你想完成的事情呢？**
 
@@ -181,7 +185,7 @@ Codex 使用 Skill 資料夾及 `$kou-flow`；Claude Code 使用 `.claude/skills
 
 **穩定版保護、獨立進化。** 日常操作不改壞已安裝 Skill；要更新時以候選副本、完整性檢查、版本發行及回退驗收保護正本。通用單檔由程式完整生成；保護腳本是防錯機制，不是作業系統強制權限。
 
-v1.4.2 Beta 基準為 92 項自動測試通過；v1.5.0 已在開發 Windows 環境通過 **245 項確定性檢查（9 套）**；先前 v1.4.3 的[小型探索性行為實測](evals/smoke-v1.4.3.md)兩組均通過初始專精任務，尚無可比 Token 數據。完整自測入口為 `python scripts/run_selftests.py`。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
+v1.4.2 Beta 基準為 92 項自動測試通過；v1.5.0 已在開發 Windows 環境通過 **245 項確定性檢查（9 套）**；先前 v1.4.3 的[小型探索性行為實測](evals/smoke-v1.4.3.md)兩組均通過初始專精任務，尚無可比 Token 數據。v1.5.1 新增繁簡等價與混用回歸測試，同樣通過九套。完整自測入口為 `python scripts/run_selftests.py`。不同 AI 平台的完整實戰效率、真實 token 節省幅度及實機相容性仍需測試。iOS 移植功能不提供 SDK、遊戲本體、金鑰或繞過簽名，不保證所有 Windows 遊戲能直接產出 IPA。
 
 ---
 

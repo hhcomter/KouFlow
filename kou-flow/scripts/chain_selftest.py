@@ -8,6 +8,19 @@ class ChainTests(unittest.TestCase):
         answer=resolve_chain(text)
         self.assertEqual(answer["status"],"chain",text)
         return [(x["id"],x["rush"],x["mode"]) for x in answer["steps"]]
+    def test_bilingual_chain_equivalence(self):
+        for traditional, simplified in (
+            ("/Kou 開燈 查證 規劃 審視 驗收 Go", "/Kou 开灯 查证 规划 审视 验收 Go"),
+            ("/Kou 開燈 查證 規劃 審視 驗收 Go", "/Kou 开灯 查證 规划 審視 验收 Go"),
+            ("/Kou 全部 加強 偵查 升級 Go", "/Kou 全部 加强 侦查 升级 Go"),
+            ("/Kou_領域展開 /Kou_迭代 /Kou_對決 Go", "/Kou_领域展开 /Kou_迭代 /Kou_对决 Go"),
+        ):
+            with self.subTest(simplified=simplified):
+                expected=resolve_chain(traditional)
+                self.assertEqual(expected["status"],"chain")
+                self.assertEqual(resolve_chain(simplified),expected)
+        self.assertEqual(resolve_chain("/Kou 开灯 验收 Go: 先别执行")["status"],"context")
+        self.assertEqual(resolve_chain("/Kou 开灯 验收 Go: 不要改UI，只修bug")["status"],"chain")
     def test_user_example(self):
         self.assertEqual(self.steps("/kou \u6df1\u5ea6\u641c\u7d22 rush \u4f48\u5c40 go"),
                          [("research",True,"task"),("plan",False,"task"),("navigate",False,"continue")])

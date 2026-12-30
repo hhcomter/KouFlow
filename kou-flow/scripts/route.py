@@ -89,7 +89,7 @@ def resolve(text, active=False):
     if active and bare in ('犯錯','犯错'):
         row=next(r for r in routes if r['id']=='evolve')
         return {'status':'active-alias','id':'evolve','command':row['command'],'reference':row['reference'],'action':'check current task, actual error evidence and authorization; do not infer a fault from ordinary text'}
-    if active and bare in ('token','省token','節流','省額度'):
+    if active and bare in ('token','省token','節流','节流','省額度','省额度'):
         row=next(r for r in routes if r['id']=='economy')
         return {'status':'active-alias','id':row['id'],'command':row['command'],'reference':row['reference'],'action':'check current task and intent'}
     if quoted: return {'status':'context','reason':'quoted language is not direct invocation'}

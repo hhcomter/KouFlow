@@ -27,7 +27,9 @@
       "command": "/Kou_領域展開",
       "aliases": [
         "初始化",
-        "設定"
+        "設定",
+        "领域展开",
+        "设定"
       ],
       "natural_examples": [
         "設定模型",
@@ -42,7 +44,8 @@
       "command": "/Kou_理解",
       "aliases": [
         "開燈",
-        "lighton"
+        "lighton",
+        "开灯"
       ],
       "natural_examples": [
         "先理解",
@@ -57,7 +60,8 @@
       "command": "/Kou_深度搜索",
       "aliases": [
         "深度研究",
-        "查證"
+        "查證",
+        "查证"
       ],
       "natural_examples": [
         "查資料",
@@ -73,7 +77,8 @@
       "aliases": [
         "布局",
         "規劃",
-        "策略"
+        "策略",
+        "规划"
       ],
       "natural_examples": [
         "制定計畫",
@@ -90,7 +95,9 @@
         "開工",
         "實作",
         "優化",
-        "优化"
+        "优化",
+        "开工",
+        "实作"
       ],
       "natural_examples": [
         "開始做",
@@ -108,7 +115,9 @@
       "command": "/Kou_追查",
       "aliases": [
         "偵查",
-        "除錯"
+        "除錯",
+        "侦查",
+        "除错"
       ],
       "natural_examples": [
         "找根因",
@@ -123,7 +132,9 @@
       "command": "/Kou_審視",
       "aliases": [
         "審查",
-        "反思"
+        "反思",
+        "审视",
+        "审查"
       ],
       "natural_examples": [
         "重新審視",
@@ -138,7 +149,10 @@
       "command": "/Kou_驗",
       "aliases": [
         "驗收",
-        "測試"
+        "測試",
+        "验",
+        "验收",
+        "测试"
       ],
       "natural_examples": [
         "實機驗收",
@@ -154,7 +168,9 @@
       "aliases": [
         "比較",
         "盲測",
-        "PK"
+        "PK",
+        "对决",
+        "盲测"
       ],
       "natural_examples": [
         "公平比較",
@@ -188,7 +204,11 @@
         "吸收經驗",
         "no-prose",
         "犯錯",
-        "犯错"
+        "犯错",
+        "升级",
+        "进化",
+        "沉淀",
+        "吸收经验"
       ],
       "natural_examples": [
         "提煉經驗",
@@ -206,7 +226,8 @@
       "command": "/Kou_省",
       "aliases": [
         "Token",
-        "節流"
+        "節流",
+        "节流"
       ],
       "natural_examples": [
         "省token",
