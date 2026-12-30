@@ -37,3 +37,5 @@ Give both arms the same brief, fixture inputs, fixed follow-up, real model/reaso
 ## 沉澱跨會話探索試驗
 
 `python scripts/distill_pilot.py --self-test` 只驗固定合成資料與盲評，不呼叫 AI。實際試驗需明確 `--run --codex <CLI> --out <獨立輸出目錄> --baseline-ref <之前候選提交>`，使用固定模型、新單次對話及唯讀環境；兩組從同一已驗證初始經驗開始，原文/沉澱筆記為唯一處理差異。先固定協議與答案，不向參試模型提供本輪答案；每題最多一次修正，保留首答/最終分、修正次數、實際遙測，將產生筆記成本計入。只衡量合成資料判斷與跨會話經驗轉移；非完整代理工具、實機或程式開發驗收。單一樣本不發布節省百分比結論。
+
+精簡核心的 A/B 探索另見 [lean-pilot-v1.5.2.md](lean-pilot-v1.5.2.md)；`scripts/lean_pilot.py --self-test` 不消耗模型，`--run` 明確提供 CLI、獨立輸出及 baseline ref 才做實際比較。

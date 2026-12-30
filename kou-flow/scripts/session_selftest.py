@@ -11,6 +11,30 @@ def live():
     return dict(session="s1", project="p1", goal="g1", revision="r1", context_confirmed=True)
 
 
+class DistillCooldownTests(unittest.TestCase):
+    def check(self, round_no, last, evidence=True, confirmed=True, project="p1"):
+        from session_check import check_distill
+        return check_distill({"project":"p1","completed_round":round_no,"last_distill_round":last},
+                             {"project":project,"context_confirmed":confirmed,"new_evidence":evidence})
+    def test_first_and_rolling_three_rounds(self):
+        self.assertEqual(self.check(1,None)["action"],"distill")
+        for n in (1,2,3):
+            self.assertEqual(self.check(n,1)["action"],"defer")
+        self.assertEqual(self.check(4,1)["action"],"distill")
+        self.assertEqual(self.check(7,4)["action"],"distill")
+    def test_cooldown_never_forces_work(self):
+        self.assertEqual(self.check(4,1,False)["action"],"skip")
+        self.assertFalse(self.check(4,1)["authorizes_actions"])
+    def test_invalid_or_unknown_context(self):
+        from session_check import check_distill
+        for round_no,last in ((0,None),(True,None),(3,4),(3,0),(-1,None),(3,False),(3,"1")):
+            self.assertEqual(self.check(round_no,last)["action"],"refresh")
+        self.assertEqual(self.check(4,1,confirmed=False)["action"],"refresh")
+        self.assertEqual(self.check(4,1,project="p2")["action"],"refresh")
+        self.assertEqual(check_distill({"project":"p1","completed_round":4},
+                         {"project":"p1","context_confirmed":True,"new_evidence":True})["action"],"refresh")
+
+
 class SessionTests(unittest.TestCase):
     def test_ready(self):
         self.assertEqual(check_go(ready(), live())["action"], "advance")

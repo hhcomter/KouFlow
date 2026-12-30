@@ -1,6 +1,6 @@
 {
   "LICENSE": "48eeca3d3f00e88abc2a404e29ae91dd4c0d9252a82f485c65a4fdac5610b3c6",
-  "SKILL.md": "f47fcf2267e4236ae65a56ae4cc504d121d6e7da7041aa4214b236d01f505dd4",
+  "SKILL.md": "fefd24263533ea327a1d9dde1cd1971689b2e001923d22f605636357a11f1d30",
   "agents/openai.yaml": "db7ec101675d3639ad292cfad2cc492a596373554fa2768e1c26696a5daf4902",
   "references/build-debug.md": "5d6f79a96994c941b813ecf314292fbb3a58cd73c604cb368c1127598c8381cd",
   "references/commands.json": "6352067f7ea8dd7a3cd0956723fc48bce5651743d87c28df842fdb33ee8b20aa",
@@ -10,7 +10,7 @@
   "references/crypto.md": "5434d14d2b13e825ccef313e191d8b2c69d9721a60957f10d6b4013f8af03628",
   "references/games.md": "56a8cf8878d3c90201a2a3b44a61da4f59d887aabb330675339250de43e491f4",
   "references/gate.template.json": "a2f51371b09681e0bd0a2562187c0ff4c06f3e1f61562d3ac91999e7b8ea3c55",
-  "references/handoff-evolve.md": "5a493c2ad2ce0dd0cfcfa81444974a2c4eda3d917193b2eb44805c098825ed50",
+  "references/handoff-evolve.md": "c1ff485e7b14b055720aa8a34b041690609647a142bd90bc980a40397123012f",
   "references/ios-porting.md": "87112f4a5cbd37db2469d2d65b383978627e105c54007d7c7de2b81f740bd31a",
   "references/office.md": "766ad5b571a8b0a26de615ce8391ba7a4aa0d5eb742b96409795b78fa8c19af5",
   "references/profile.template.json": "631a1745f272e307da7e36b639f8d14c8ec38514cefa8b48c93235f4e4b5cfe0",
@@ -34,8 +34,8 @@
   "scripts/route.py": "1e289eb05fe620ab1944f9ab51f136e2943a04486de2acf1cb4bca4c393e1e09",
   "scripts/safe_update.py": "44d8db38c5be12ca23e55c40dfaf247568b8b0c9ee5291899e91a31cc69c653f",
   "scripts/selftest.py": "faf8a7078ea18460b4990618b8392cd337fb7fd77e676c18e22993aa7e43d8fe",
-  "scripts/session_check.py": "3edd0ab5cfc2a6c40407ec0f7820726d4b9503d913b093f202eaf0041bd20d91",
-  "scripts/session_selftest.py": "0464dc21b51c9064fd3fcc740e1edf43d306cf24a6745554be3f4624254f580a",
+  "scripts/session_check.py": "9bd52d61114867f6c01573393d82653cb3160cc6a4df096973d7cd6dd7585711",
+  "scripts/session_selftest.py": "645a31f8a63a4fe547e679f8809171daf145c35f3d368ef716ab4431838081db",
   "scripts/skill_guard.py": "c8ad41fb89f41978d4f4b05a59488d13057cb28582c35d7cbfe00cc183de3d4a",
   "scripts/update_selftest.py": "9f2a6f200a359b1335a7ba0822e8099c5a099616d11b2b5d61caee83cc3000ed"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional read-only guard for an existing Go recommendation.
+"""Optional read-only guard for Go recommendations and distill cooldown.
 
 Checks caller-supplied context; cannot observe an AI host, discover task
 identity, enforce user consent, or make a stopped task runnable.
@@ -46,16 +46,35 @@ def check_go(state, current):
     return result("refresh", "no_current_recommendation")
 
 
+def check_distill(state, current):
+    """Advisory cooldown over completed rounds in the same verified project."""
+    if not isinstance(state,dict) or not isinstance(current,dict) or current.get("context_confirmed") is not True:
+        return result("refresh","unknown_distill_context")
+    project=state.get("project")
+    if not known(project) or project!=current.get("project"):
+        return result("refresh","distill_project_unknown_or_changed")
+    round_no=state.get("completed_round")
+    last=state.get("last_distill_round")
+    if (type(round_no) is not int or round_no<1 or "last_distill_round" not in state
+            or (last is not None and (type(last) is not int or not 1<=last<=round_no))):
+        return result("refresh","invalid_distill_round_history")
+    if current.get("new_evidence") is not True:
+        return result("skip","no_new_reusable_evidence")
+    if last is not None and round_no-last<3:
+        return result("defer","three_completed_round_cooldown")
+    return result("distill","eligible_only_record_after_real_completion")
+
+
 def main():
     try:
         data = json.load(sys.stdin)
         if not isinstance(data, dict):
             raise ValueError("expected JSON object")
-        outcome = check_go(data.get("state"), data.get("current"))
+        outcome = (check_distill if data.get("mode")=="distill" else check_go)(data.get("state"), data.get("current"))
     except (ValueError, TypeError, OSError):
         outcome = result("refresh", "invalid_json")
     print(json.dumps(outcome, ensure_ascii=False))
-    return 0 if outcome["action"] in ("advance", "resume") else 1
+    return 0 if outcome["action"] in ("advance", "resume", "distill") else 1
 
 
 if __name__ == "__main__":

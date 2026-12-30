@@ -16,7 +16,8 @@ SUITES = (
     "kou-flow/scripts/crypto_selftest.py",
     "kou-flow/scripts/chain_selftest.py",
     "scripts/benchmark_selftest.py",
-    "scripts/distill_pilot.py"
+    "scripts/distill_pilot.py",
+    "scripts/lean_pilot.py"
 )
 
 def main():
