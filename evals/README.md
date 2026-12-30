@@ -1,6 +1,6 @@
 # KouFlow paired benchmark / 可重跑的盲測
 
-**This is benchmark infrastructure, not measured results.** No AI/API calls are launched by the scripts. Use the benchmark only when separately choosing to test efficiency.
+**This is benchmark infrastructure, not measured results.** Offline summaries and self-tests never launch model calls. The live distill pilot only launches model calls when the maintainer explicitly passes `--run`; use it only when separately choosing to test efficiency.
 
 ## 怎麼驗（共八題）
 
@@ -8,7 +8,7 @@
 2. 固定真正實際使用的模型、推理、Fast、宿主、工具/子代理權限與每題時間上限。以相同冷啟動方式開始；首次安裝若需測量應另設題，不混入日常使用成本。初稿至追加需求的等待若無法同步，要事前採相同安排；外部中斷明示，必要時重跑同一對，不只替表現差的組別重跑。
 3. 兩組成果皆交付後封存，隱藏組別並由獨立人員按 rubric 實際驗收，記錄證據位置。必過條件全過才填 required_pass=true，未實測不得填 true；如可見輸出洩漏組別則 blind=false。兩者都完成、分數各至少 80 且差分不超過題目預定 5 分，才比較效率。不因省成本降低驗收。
 4. 每個任務完成後記錄總經過時間（包括技能載入、研究、協調、全部主/子代理、測試、最後整合、返工），人工介入次數（固定追加句不算），返工輪數。評審本身成本另列，不算工作組成本。不能用文字長度、檔案大小、工具次數、速度感受估算 token。
-5. 記錄實際宿主提供的 input/output token；每次主代理、子代理、外部 AI 工具、失敗重試、返工只計一次。若宿主給可靠的全任務 aggregate，僅記一筆，不與明細相加；有任一缺失就 usage_complete=false，總額為 null。Cached input 與 reasoning output 是父項子集（供應商不同口徑先正規化），不另加一次。保留來源與時間，若無真實遙測，留 null。外部非 AI 工具成本及評審成本另記原始證據，不硬換算。
+5. 記錄實際宿主提供的 input/output token；每次主代理、子代理、外部 AI 工具、失敗重試、返工只計一次。若宿主給可靠的全任務 aggregate，僅記一筆，不與明細相加；Codex `turn.completed.usage` 在獨立 resume 進程可能是 thread 累計值，使用 `scripts/codex_usage.py` 依同一 thread 最後可靠總值合計，遇重置或缺失標未知（[官方說明](https://github.com/openai/codex/issues/33189)）。有任一缺失就 usage_complete=false，總額為 null。Cached input 與 reasoning output 是父項子集（供應商不同口徑先正規化），不另加一次。保留來源與時間，若無真實遙測，留 null。外部非 AI 工具成本及評審成本另記原始證據，不硬換算。
 6. 依下方欄位填一個 JSON，每題一對且 trial 從 1 起。先跑八對探索；如需確認趨勢，再用各題 3 個獨立、匹配試驗，對比成對節省比例的中位數，同時公佈品質、失敗及未知數。不能挑最好一輪、把未知填 0 或擅自推廣到其他模型/宿主。
 
 ## 記錄與彙整
@@ -33,3 +33,7 @@ python scripts/benchmark_selftest.py
 ## English quick start
 
 Give both arms the same brief, fixture inputs, fixed follow-up, real model/reasoning/Fast, available tools and time budget. Isolate chats and outputs. Hide arm identity from the judge and use the frozen rubric. Record elapsed wall time including rework and coordination. Record actual non-overlapping native token usage for all workers, or mark it unknown. Run the offline summarizer; only quality-matched completed pairs enter efficiency aggregates, and incomplete runs remain visible. These six cases are an exploratory test set, not proof of universal savings.
+
+## 沉澱跨會話探索試驗
+
+`python scripts/distill_pilot.py --self-test` 只驗固定合成資料與盲評，不呼叫 AI。實際試驗需明確 `--run --codex <CLI> --out <獨立輸出目錄> --baseline-ref <之前候選提交>`，使用固定模型、新單次對話及唯讀環境；兩組從同一已驗證初始經驗開始，原文/沉澱筆記為唯一處理差異。先固定協議與答案，不向參試模型提供本輪答案；每題最多一次修正，保留首答/最終分、修正次數、實際遙測，將產生筆記成本計入。只衡量合成資料判斷與跨會話經驗轉移；非完整代理工具、實機或程式開發驗收。單一樣本不發布節省百分比結論。

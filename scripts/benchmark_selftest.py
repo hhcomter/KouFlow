@@ -29,6 +29,37 @@ def run(arm, *, trial=1):
 def report(*runs):
     return summarize({"schema_version": 1, "runs": list(runs)}, RUBRICS)
 
+class CodexUsageTests(unittest.TestCase):
+    def test_resume_total_not_double_counted(self):
+        from codex_usage import summarize_logs
+        def events(t,i,c,o,r):
+            return [{"type":"thread.started","thread_id":t},
+                    {"type":"turn.completed","usage":{"input_tokens":i,"cached_input_tokens":c,"output_tokens":o,"reasoning_output_tokens":r}}]
+        a=events("thread-a",100,30,20,4)
+        b=events("thread-a",170,80,35,7)
+        c=events("thread-b",40,10,5,0)
+        result=summarize_logs([a,b,c])
+        self.assertTrue(result["usage_complete"])
+        self.assertEqual(result["input_tokens"],210)
+        self.assertEqual(result["output_tokens"],40)
+        self.assertEqual(result["cached_input_tokens"],90)
+        self.assertEqual(result["total_tokens"],250)
+        self.assertEqual(result["uncached_input_tokens"],120)
+        self.assertEqual(len(result["calls"]),2)
+    def test_invalid_or_reset_usage_is_unknown(self):
+        from codex_usage import summarize_logs
+        def events(i,c,o):
+            return [{"type":"thread.started","thread_id":"same"},
+                    {"type":"turn.completed","usage":{"input_tokens":i,"cached_input_tokens":c,"output_tokens":o}}]
+        for logs in ([events(100,30,20),events(80,20,10)],
+                     [events(100,101,20)],
+                     [[{"type":"thread.started","thread_id":"same"}]],
+                     [[{"type":"turn.completed","usage":{"input_tokens":100,"output_tokens":20}}]],
+                     [events(100,30,20), [{"type":"thread.started","thread_id":"other"},{"type":"turn.failed"}]]):
+            with self.subTest(logs=logs):
+                self.assertFalse(summarize_logs(logs)["usage_complete"])
+                self.assertIsNone(summarize_logs(logs)["total_tokens"])
+
 class BenchmarkTests(unittest.TestCase):
     def test_matched_totals_include_children_rework_not_subsets(self):
         a, b = run("baseline"), run("kou")
