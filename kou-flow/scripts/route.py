@@ -2,7 +2,7 @@
 """Resolve explicit Kou aliases only; the AI handles semantic intent and permissions."""
 import argparse, json, re, unicodedata
 from pathlib import Path
-from chain import resolve_chain
+from chain import resolve_chain, route_mode
 REG=Path(__file__).resolve().parents[1]/'references'/'commands.json'
 def norm(s): return unicodedata.normalize('NFKC',s).casefold()
 def context_reason(prefix, tail):
@@ -76,7 +76,13 @@ def resolve(text, active=False):
         # Exact route is a suggestion, never a permission or script execution.
         tail=inp[command.end():]
         if re.search(r'/kou(?:_[\w\-]+)?',prefix+tail): return {'status':'context','reason':'multiple commands or quoted examples; interpret sequence and intent'}
-        return {'status':'explicit','id':row['id'],'command':row['command'],'reference':row['reference'],'mode':'more' if row['id']=='more' else 'continue' if key=='/kou_go' else 'rush' if row['id']=='rush' else 'navigate' if row['id']=='navigate' else 'task','action':'check user intent and authorization'}
+        mode=route_mode(row,key,'more' if row['id']=='more' else 'continue' if key=='/kou_go' else 'rush' if row['id']=='rush' else 'navigate' if row['id']=='navigate' else 'task')
+        action='check user intent and authorization'
+        if mode=='distill' and tail.strip()=='?':
+            return {'status':'context','reason':'command question; interpret intent'}
+        if mode=='distill':
+            action+='; summarize evidenced reusable lessons and proposed improvements only; do not modify the installed Skill or publish'
+        return {'status':'explicit','id':row['id'],'command':row['command'],'reference':row['reference'],'mode':mode,'action':action}
     if active:
         for modifier in modifiers:
             if bare in {norm(a) for a in modifier["aliases"]}:
@@ -86,6 +92,10 @@ def resolve(text, active=False):
     if active and bare in ('rush','rush rush','rushrush','衝','沖','冲','衝衝','沖沖','冲冲','swarm'):
         row=next(r for r in routes if r['id']=='rush')
         return {'status':'active-alias','id':'rush','command':row['command'],'reference':row['reference'],'mode':'rush','action':'check current goal, budget, actual tools and authorization; clarify only if no useful context'}
+    if active:
+        row=next(r for r in routes if r['id']=='evolve')
+        if route_mode(row,bare)=='distill':
+            return {'status':'active-alias','id':row['id'],'command':row['command'],'reference':row['reference'],'mode':'distill','action':'check current work, evidence and authorization; summarize reusable lessons and proposed improvements only; do not modify the installed Skill or publish'}
     if active and bare in ('犯錯','犯错'):
         row=next(r for r in routes if r['id']=='evolve')
         return {'status':'active-alias','id':'evolve','command':row['command'],'reference':row['reference'],'action':'check current task, actual error evidence and authorization; do not infer a fault from ordinary text'}

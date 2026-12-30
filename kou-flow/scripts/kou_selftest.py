@@ -140,6 +140,22 @@ class Routing(unittest.TestCase):
     def test_rush_stop(self): self.assertEqual(resolve('先別衝',True)['status'],'semantic')
     def test_rush_tail(self): self.assertEqual(resolve('/Kou_Rush：比較三種方案')['reference'],'references/rush.md')
     def test_rush_no_permission(self): self.assertIn('authorization',resolve('衝',True)['action'])
+    def test_distill_explicit_and_active(self):
+        for name in ("沉澱", "沉淀"):
+            explicit = resolve("/Kou_" + name)
+            self.assertEqual(explicit["id"], "evolve")
+            self.assertEqual(explicit["mode"], "distill")
+            self.assertIn("authorization", explicit["action"])
+            self.assertEqual(resolve(name, True)["mode"], "distill")
+            self.assertEqual(resolve(name, False)["status"], "semantic")
+            self.assertEqual(resolve(name + "。", True)["mode"], "distill")
+        self.assertEqual(resolve("/Kou_升級")["mode"], "task")
+        self.assertEqual(resolve("/Kou_犯錯")["mode"], "task")
+    def test_distill_no_false_invocation(self):
+        for text in ("今天需要沉澱一下", "我想沉淀心情", "沉澱？",
+                     "「沉澱」是什麼意思", "先不要沉澱", "不要執行 /Kou_沉澱",
+                     "/Kou_沉澱 是什麼意思", "/Kou_沉澱？", "https://example.com/Kou_沉澱"):
+            self.assertNotEqual(resolve(text, True).get("mode"), "distill", text)
     def test_mistake_explicit(self): self.assertEqual(resolve('/Kou_犯錯')['id'],'evolve')
     def test_mistake_simplified(self): self.assertEqual(resolve('/Kou_犯错')['id'],'evolve')
     def test_mistake_active_only(self):

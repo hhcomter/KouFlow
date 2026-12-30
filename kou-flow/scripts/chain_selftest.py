@@ -21,6 +21,12 @@ class ChainTests(unittest.TestCase):
                 self.assertEqual(resolve_chain(simplified),expected)
         self.assertEqual(resolve_chain("/Kou 开灯 验收 Go: 先别执行")["status"],"context")
         self.assertEqual(resolve_chain("/Kou 开灯 验收 Go: 不要改UI，只修bug")["status"],"chain")
+    def test_distill_chain_mode(self):
+        self.assertEqual(self.steps("/Kou 驗 沉澱"), [("verify", False, "task"), ("evolve", False, "distill")])
+        self.assertEqual(self.steps("/Kou 验 沉淀"), [("verify", False, "task"), ("evolve", False, "distill")])
+        self.assertEqual(self.steps("/Kou 沉澱 Rush"), [("evolve", True, "distill")])
+        self.assertEqual(self.steps("/Kou 沉澱 升級 Go"), [("evolve", False, "distill"), ("evolve", False, "task"), ("navigate", False, "continue")])
+        self.assertEqual(resolve_chain("/Kou 沉澱: 先不要執行")["status"],"context")
     def test_user_example(self):
         self.assertEqual(self.steps("/kou \u6df1\u5ea6\u641c\u7d22 rush \u4f48\u5c40 go"),
                          [("research",True,"task"),("plan",False,"task"),("navigate",False,"continue")])

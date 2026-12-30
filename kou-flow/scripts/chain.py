@@ -18,11 +18,20 @@ ACTION=("Check the current goal, scope, latest authorization, and actual capabil
         "stop on cancellation, necessary blockers or changed authorization. "
         "Rush is only a bounded stage modifier, never recursive fan-out. "
         "More is temporary effort, never a permanent profile or paid quota change. "
-        "Go accepts one bounded iteration only; never infer permissions from a chain.")
+        "Distill proposes reusable lessons only, not a Skill edit. Go accepts one bounded iteration only; never infer permissions from a chain.")
 
 
 def norm(value):
     return unicodedata.normalize("NFKC",value).casefold()
+
+
+def route_mode(row, token, default="task"):
+    """Read a command-specific submode from the canonical registry."""
+    key=norm(token)
+    if not key.startswith("/kou"):
+        key="/kou_"+key
+    return next((mode for command,mode in row.get("modes",{}).items()
+                 if norm(command)==key),default)
 
 
 def context(reason):
@@ -143,7 +152,7 @@ def resolve_chain(text):
                 pending.add("more")
             elif steps:
                 stage=steps[-1]
-                if stage["mode"]!="task":
+                if stage["mode"] not in ("task","distill"):
                     return context("A modifier cannot change a completed Go")
                 if stage["rush"]:
                     return context("Repeated Rush cannot spawn another wave on the same stage")
@@ -156,7 +165,7 @@ def resolve_chain(text):
             use_more=all_more or "more" in pending
             if use_more and row["id"]=="economy":
                 return context("More and economy conflict on the same stage")
-            step={"id":row["id"],"command":row["command"],"mode":"task",
+            step={"id":row["id"],"command":row["command"],"mode":route_mode(row,token),
                   "rush":"rush" in pending,"more":use_more}
             steps.append(step)
             pending.clear()

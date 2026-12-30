@@ -218,8 +218,12 @@
         "以後不能再犯",
         "把錯誤變成可執行檢查"
       ],
-      "summary": "方法升級及 no-prose",
-      "reference": "references/handoff-evolve.md"
+      "summary": "方法升級及 no-prose；沉澱僅整理已驗證經驗與候選改進",
+      "reference": "references/handoff-evolve.md",
+      "modes": {
+        "/Kou_沉澱": "distill",
+        "/Kou_沉淀": "distill"
+      }
     },
     {
       "id": "economy",
