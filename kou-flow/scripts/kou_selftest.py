@@ -156,6 +156,19 @@ class Routing(unittest.TestCase):
                      "「沉澱」是什麼意思", "先不要沉澱", "不要執行 /Kou_沉澱",
                      "/Kou_沉澱 是什麼意思", "/Kou_沉澱？", "https://example.com/Kou_沉澱"):
             self.assertNotEqual(resolve(text, True).get("mode"), "distill", text)
+    def test_market_submode(self):
+        for alias in ("市場","市场","跨境","在地化","本地化","市場研究","市场研究"):
+            r=resolve("/Kou_"+alias+"：題目：機台娛樂；美國拉斯維加斯；台灣")
+            self.assertEqual((r["id"],r["mode"],r["reference"]),("research","market","references/market-localization.md"),alias)
+            self.assertIn("authorization",r["action"])
+            self.assertEqual(resolve(alias,True)["mode"],"market")
+            self.assertEqual(resolve(alias,False)["status"],"semantic")
+        self.assertEqual(resolve("/Kou_深度搜索")["reference"],"references/understand-research.md")
+    def test_market_no_false_activation(self):
+        for x in ("市場行情怎麼樣","台灣市場","今天想做在地化","市場？","/Kou_市場？",
+                  "不要執行 /Kou_市場","/Kou_市場 是什麼意思","「/Kou_市場」的用法",
+                  "https://example.com/Kou_市場","curl /Kou_市場"):
+            self.assertNotEqual(resolve(x,True).get("mode"),"market",x)
     def test_mistake_explicit(self): self.assertEqual(resolve('/Kou_犯錯')['id'],'evolve')
     def test_mistake_simplified(self): self.assertEqual(resolve('/Kou_犯错')['id'],'evolve')
     def test_mistake_active_only(self):

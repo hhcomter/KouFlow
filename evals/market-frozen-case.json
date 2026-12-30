@@ -1,0 +1,54 @@
+{
+  "prompt": "/Kou_市場：實體拉霸機台內部遊戲如何有趣？來源：美國內華達州拉斯維加斯；目標：台灣。請只使用以下已凍結的證據做主管提案，缺少資料就列未知；不需要查網、製作檔案或對外傳送。",
+  "as_of": "2026-12-30",
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "Nevada Gaming Control Board",
+      "url": "https://www.gaming.nv.gov/about-us/gaming-revenue-information-gri/",
+      "fact": "每月營收報告有非限制牌照的 1、3、12 月彙總；不是機種、單品、玩家數排行榜。",
+      "scope": "內華達州報告含地區範圍；須選 Las Vegas Strip 區域才可用於該地。",
+      "numeric": "本 fixture 不提供總營收數字"
+    },
+    {
+      "id": "E2",
+      "source": "Aristocrat Gaming 廠商公開公告",
+      "url": "https://www.aristocratgaming.com/us/press/2026/installation-first-million-monopoly-big-board-bucks",
+      "fact": "2026-07-23 公告特定 MONOPOLY Big Board Bucks 版本在 Venetian Resort Las Vegas 安裝；廠商轉述原遊戲 2026 年 5 月 Eilers U.S. & Canada Game Performance Report 的 Premium IP 子類相對指標榜第1。",
+      "scope": "裝機地點為 Las Vegas，但名次為美加子榜；非當地玩家人數、非七月特定版名次。",
+      "numeric": "1（廠商轉述子榜名次）"
+    },
+    {
+      "id": "E3",
+      "source": "LVCVA 2025 Las Vegas Visitor Profile Study",
+      "url": "https://www.lvcva.com/research/reports/post/las-vegas-visitor-profile-studies/",
+      "fact": "2025 年訪客研究第7頁（發布 2026-03-10）含 5,409 訪談；21 歲以上非 Clark County 居民訪客",
+      "scope": "訪客調查，不是特定機種玩家或台灣受眾。",
+      "numeric": "5,409（訪談個數）"
+    },
+    {
+      "id": "E4",
+      "source": "經濟部第373會次評鑑通過電子遊戲機名錄",
+      "url": "https://gcis.nat.gov.tw/mainNew/subclassNAction.do?method=getFile&pk=718",
+      "fact": "114-12-24 名錄娛樂類 92 件通過，包含複合遊戲機、不同主題等。",
+      "scope": "評鑑通過，不代表銷量、保有量、受眾或熱門。",
+      "numeric": "92（通過的機具件數）"
+    },
+    {
+      "id": "E5",
+      "source": "台灣電子遊戲場業管理條例",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080024",
+      "fact": "機具與營業場所適用分類/評鑑及相關規範；第7條已分類機具的結構或軟體修改，視為新型機種，須依規定檢驗及評鑑。",
+      "scope": "台灣，是否適用個案須依實際產品及法令合規確認；不可把 Nevada 賭場分類直接套入。",
+      "numeric": "法條7，非市場數據"
+    },
+    {
+      "id": "E6",
+      "source": "GOV.UK moderated usability testing",
+      "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+      "fact": "觀察實際代表性使用者完成任務、理解問題；不能把小樣本可用性觀察當整體市場受眾。",
+      "scope": "一般可用性方法，沒有台灣產品測試數字。",
+      "numeric": "無本地樣本"
+    }
+  ]
+}

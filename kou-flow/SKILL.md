@@ -18,7 +18,7 @@ metadata:
 中文繁簡、英文、句首／句尾均可。路由是意圖而非原生 slash 或授權；普通文字、引用、詢問、取消、路徑／URL 不執行。目標清楚而叫錯招時改用合適招式。模組與精確別名見 [commands.json](references/commands.json)，有歧義才用 `scripts/route.py`；無工具則語意適配，不假報執行。
 
 - /Kou：無任務才導航；首次非快線且無有效配置讀 [領域展開](references/setup.md)，設定只問一次、不虛報持久化。
-- /Kou_理解、/Kou_深度搜索 → [理解與研究](references/understand-research.md)
+- /Kou_理解、/Kou_深度搜索 → [理解與研究](references/understand-research.md)；/Kou_市場（跨境、在地化） → [雙市場企劃研究](references/market-localization.md)。
 - /Kou_佈局、/Kou_迭代、/Kou_追查 → [設計與實作修錯](references/build-debug.md)
 - /Kou_審視、/Kou_驗、/Kou_對決 → [審查、實測、公平比較](references/review-verify-compare.md)
 - /Kou_交接、/Kou_升級（犯錯、no-prose、沉澱） → [交接與進化](references/handoff-evolve.md)

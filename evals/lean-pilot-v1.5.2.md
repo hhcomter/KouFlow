@@ -18,3 +18,15 @@ New cooldown check (not part of baseline comparison): lean model correctly retur
 
 See `scripts/lean_pilot.py --self-test` for the six paired prompts and explicit opt-in `--run` for the actual model check. Code pilot tested credit/debit, exact duplicates, conflicts, invalid values, insufficient funds, source immutability, sequential events plus transfer atomicity, same-account rejection, duplicate/conflicting transfers and absent source.
 
+### Repeat trials after initial frozen pilot (2026-12-30)
+
+Same frozen six prompt tasks and two executable code stages repeated independently against the same two core texts. All three complete trials: 6/6 prompt + 22/22 code checks per arm, cooldown passed each time. The third requested full trial switched to GPT-6.2 Sol Low; an incomplete extra Astra run was excluded from full-pair results on that change of model, not for its score.
+
+| Model / trial | Prior candidate total | Lean total | Reduction | Uncached reduction |
+|---|---:|---:|---:|---:|
+| Astra Medium 1 | 118,071 | 105,416 | 10.718% | 29.749% |
+| Astra Medium 2 | 118,051 | 105,246 | 10.847% | 30.161% |
+| Sol Low 3 | 123,689 | 111,010 | 10.251% | 22.966% |
+
+Within-model comparisons only; 84/84 checks per arm across three complete trials. These are prompt-level/independently executed code artifacts, not a guarantee of model pricing, platform quota, or every project outcome. New market specialization was added later and is separately evaluated in [market-frozen-smoke.md](market-frozen-smoke.md).
+

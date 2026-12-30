@@ -61,15 +61,34 @@
       "aliases": [
         "深度研究",
         "查證",
-        "查证"
+        "查证",
+        "市場",
+        "市场",
+        "跨境",
+        "在地化",
+        "本地化",
+        "市場研究",
+        "市场研究"
       ],
       "natural_examples": [
         "查資料",
         "深度研究",
         "找官方資料"
       ],
-      "summary": "研究查證及可行方案",
-      "reference": "references/understand-research.md"
+      "summary": "研究查證及可行方案；市場子模式：兩地熱門產品、受眾、在地化、成效驗證",
+      "reference": "references/understand-research.md",
+      "modes": {
+        "/Kou_市場": "market",
+        "/Kou_市场": "market",
+        "/Kou_跨境": "market",
+        "/Kou_在地化": "market",
+        "/Kou_本地化": "market",
+        "/Kou_市場研究": "market",
+        "/Kou_市场研究": "market"
+      },
+      "mode_references": {
+        "market": "references/market-localization.md"
+      }
     },
     {
       "id": "plan",

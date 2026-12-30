@@ -27,6 +27,14 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(self.steps("/Kou 沉澱 Rush"), [("evolve", True, "distill")])
         self.assertEqual(self.steps("/Kou 沉澱 升級 Go"), [("evolve", False, "distill"), ("evolve", False, "task"), ("navigate", False, "continue")])
         self.assertEqual(resolve_chain("/Kou 沉澱: 先不要執行")["status"],"context")
+    def test_market_chain(self):
+        r=resolve_chain("/kou More 市場 Rush 佈局 Go：美國拉斯維加斯 → 台灣，遊戲機台玩法")
+        self.assertEqual(r["status"],"chain")
+        self.assertEqual([(x["id"],x["mode"]) for x in r["steps"]],[("research","market"),("plan","task"),("navigate","continue")])
+        self.assertEqual(r["steps"][0]["reference"],"references/market-localization.md")
+        self.assertTrue(r["steps"][0]["rush"])
+        self.assertTrue(r["steps"][0]["more"])
+        self.assertEqual(resolve_chain("/kou 市场: 先不要执行")["status"],"context")
     def test_user_example(self):
         self.assertEqual(self.steps("/kou \u6df1\u5ea6\u641c\u7d22 rush \u4f48\u5c40 go"),
                          [("research",True,"task"),("plan",False,"task"),("navigate",False,"continue")])

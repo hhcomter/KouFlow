@@ -34,6 +34,10 @@ def route_mode(row, token, default="task"):
                  if norm(command)==key),default)
 
 
+def route_reference(row, mode):
+    return row.get("mode_references",{}).get(mode,row["reference"])
+
+
 def context(reason):
     return {"status":"context","reason":reason,
             "action":"Interpret the user's actual intent; do not blindly run any chain."}
@@ -152,7 +156,7 @@ def resolve_chain(text):
                 pending.add("more")
             elif steps:
                 stage=steps[-1]
-                if stage["mode"] not in ("task","distill"):
+                if stage["mode"] not in ("task","distill","market"):
                     return context("A modifier cannot change a completed Go")
                 if stage["rush"]:
                     return context("Repeated Rush cannot spawn another wave on the same stage")
@@ -167,6 +171,9 @@ def resolve_chain(text):
                 return context("More and economy conflict on the same stage")
             step={"id":row["id"],"command":row["command"],"mode":route_mode(row,token),
                   "rush":"rush" in pending,"more":use_more}
+            reference=route_reference(row,step["mode"])
+            if reference!=row["reference"]:
+                step["reference"]=reference
             steps.append(step)
             pending.clear()
         index+=1
